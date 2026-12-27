@@ -111,7 +111,7 @@ a:focus-visible,
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 clamp(24px, 4vw, 44px);
   position: relative;
   z-index: 1;
 }
@@ -347,7 +347,8 @@ a:focus-visible,
    HERO SECTION
    ======================================================== */
 .hero-wrap {
-  padding: 58px 0 64px;
+  padding-top: 58px;
+  padding-bottom: 64px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
@@ -1379,10 +1380,10 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .container { padding: 0 18px; }
+  .container { padding: 0 20px; }
   .nav-inner { height: 66px; }
   .brand-text-name { font-size: 1.15rem; }
-  .hero-wrap { padding: 38px 0 42px; }
+  .hero-wrap { padding-top: 38px; padding-bottom: 42px; }
   .hero-actions { flex-direction: column; width: 100%; }
   .hero-actions a, .hero-actions button {
     width: 100%;

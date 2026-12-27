@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Smoothie Therapy — Chicken Salad Wrap Atelier</title>
-  <meta name="description" content="Artisanal Chicken Salad Wraps dengan boneless chicken panggang, selada romaine segar, dan saus Thousand Island atau Roasted Sesame. Praktis, bergizi, dan lezat.">
+  <title>Smoothie Therapy — Chicken Salad Wrap Studio</title>
+  <meta name="description" content="Chicken Salad Wrap segar dengan 100g dada ayam fillet panggang, selada romaine renyah, dan pilihan saus Thousand Island, Roasted Sesame, atau tanpa saus.">
 
   <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Dedicated Stylesheet -->
+  <!-- Dedicated Stylesheets -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/checkout-extras.css">
   <link rel="stylesheet" href="../shared/motion.css">
@@ -27,32 +27,34 @@
   <header class="nav-header">
     <div class="container nav-inner">
       <div class="brand-logo-wrap">
-        <div class="brand-mark">
-          <i data-lucide="leaf" style="width: 18px; height: 18px; color: var(--emerald);"></i>
-        </div>
-        <div>
-          <a href="../index.html" class="brand-text-name">SMOOTHIE THERAPY</a>
-          <span class="brand-text-sub">Chicken Salad Wrap Atelier</span>
-        </div>
+        <a href="../index.html" class="btn-back-icon" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+        </a>
+        <a href="../index.html" class="brand-home-link">
+          <div class="brand-mark">
+            <i data-lucide="leaf" style="width: 18px; height: 18px; color: var(--emerald);" aria-hidden="true"></i>
+          </div>
+          <div>
+            <span class="brand-text-name">SMOOTHIE THERAPY</span>
+            <span class="brand-text-sub">Chicken Salad Wrap</span>
+          </div>
+        </a>
       </div>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navigasi Halaman">
         <a href="#studio" class="nav-link">Wrap Studio</a>
-        <a href="#philosophy" class="nav-link">Nilai Nutrisi</a>
+        <a href="#nutrisi" class="nav-link">Nilai Nutrisi</a>
+        <a href="#philosophy" class="nav-link">Filosofi</a>
         <a href="../smoothie-bowls/index.html" class="nav-portal-pill">
-          <span>Smoothie Bowl Studio</span>
+          <span>Smoothie Bowl</span>
           <span class="st-arrow-glide">→</span>
         </a>
       </nav>
 
       <div class="nav-actions">
-        <a href="../index.html" class="btn-back-main" title="Kembali ke Menu Utama">
-          <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
-          <span>Menu Utama</span>
-        </a>
-        <button class="btn-folio-cart" onclick="openCartDrawer()" title="Lihat Keranjang Pesanan" aria-label="Lihat Keranjang Pesanan">
+        <button type="button" class="btn-folio-cart" onclick="openCartDrawer()" title="Lihat Keranjang Pesanan" aria-label="Lihat Keranjang Pesanan">
           <i data-lucide="shopping-bag" style="width: 16px; height: 16px;" aria-hidden="true"></i>
-          <span>Keranjang PO</span>
+          <span>Keranjang</span>
           <span class="cart-badge" id="cartBadgeCount">0</span>
         </button>
       </div>
@@ -66,45 +68,45 @@
     <div class="container hero-wrap">
       <div class="hero-content">
         <div class="section-tag emerald">
-          <i data-lucide="award" style="width: 13px; height: 13px;"></i>
-          <span>Artisanal Fresh Salad Wrap</span>
+          <i data-lucide="award" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Salad Wrap Segar Harian</span>
         </div>
-        <h1>The Art of the <em>Chicken Salad Wrap</em></h1>
-        <p>Tortilla panggang hangat berisi boneless chicken fillet, selada romaine renyah, dan pilihan saus Thousand Island atau Roasted Sesame.</p>
+        <h1>Chicken Salad Wrap <em>Segar &amp; Praktis</em></h1>
+        <p>Tortilla panggang hangat berisi 100g dada ayam fillet panggang, selada romaine renyah, dan pilihan saus Thousand Island, Roasted Sesame, atau tanpa saus.</p>
 
         <div class="hero-badges-strip">
           <div class="hero-stat-badge">
-            <span class="stat-num">Rp 20k–25k</span>
+            <span class="stat-num">Rp 20k–28k</span>
             <span class="stat-label">Harga Bersahabat</span>
           </div>
           <div class="hero-stat-badge">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Boneless Chicken</span>
+            <span class="stat-num">100g</span>
+            <span class="stat-label">Dada Ayam Fillet</span>
           </div>
           <div class="hero-stat-badge">
-            <span class="stat-num">Fresh PO</span>
-            <span class="stat-label">Batch System</span>
+            <span class="stat-num">Fleksibel</span>
+            <span class="stat-label">Atur Jadwal via WA</span>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top: 24px;">
           <a href="#studio" class="btn-gold">
-            <i data-lucide="sliders" style="width: 16px; height: 16px;"></i>
+            <i data-lucide="sliders" style="width: 16px; height: 16px;" aria-hidden="true"></i>
             <span>Rakit Custom Wrap</span>
           </a>
-          <a href="#philosophy" class="btn-ghost">
+          <a href="#nutrisi" class="btn-ghost">
             <span>Nilai Nutrisi</span>
-            <i data-lucide="arrow-down" style="width: 15px; height: 15px;"></i>
+            <i data-lucide="arrow-down" style="width: 15px; height: 15px;" aria-hidden="true"></i>
           </a>
         </div>
       </div>
 
       <div class="hero-visual-card">
         <div class="hero-image-wrap">
-          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Fresh Healthy Chicken Salad Wrap" class="hero-wrap-photo" loading="eager" decoding="async">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Chicken Salad Wrap Segar Smoothie Therapy" class="hero-wrap-photo" loading="eager" decoding="async">
           <div class="hero-floating-pill">
-            <div class="live-pulse-dot"></div>
-            <span>Pre-Order Batch 1 & 2 Dibuka</span>
+            <div class="live-pulse-dot" aria-hidden="true"></div>
+            <span>Dibuat Segar • Atur Jadwal via WhatsApp</span>
           </div>
         </div>
       </div>
@@ -112,47 +114,68 @@
   </section>
 
   <!-- ========================================================
-       INTERACTIVE WRAP ATELIER STUDIO
+       INTERACTIVE WRAP STUDIO
        ======================================================== -->
   <section class="studio-section" id="studio">
     <div class="container">
       <div class="section-header-block">
         <div class="section-tag emerald">
-          <i data-lucide="layers" style="width: 13px; height: 13px;"></i>
-          <span>Interactive Builder</span>
+          <i data-lucide="layers" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Rakit Sesuai Selera</span>
         </div>
         <h2 class="section-title">The Wrap <em>Studio</em></h2>
-        <p class="section-subtext">Sesuaikan pilihan sayuran segar, saus dressing, dan ekstra porsi sesuai selera.</p>
+        <p class="section-subtext">Pilih paket favorit sekali klik atau sesuaikan kulit tortilla, sayuran segar, saus, dan porsi tambahanmu sendiri.</p>
+      </div>
+
+      <!-- 3 One-Click Signature Presets -->
+      <div class="presets-section-wrap">
+        <div class="presets-bar-header">
+          <span class="presets-kicker">⭐ Paket Favorit • Sekali Klik</span>
+          <span class="presets-sub">Terapkan ke builder untuk ubah isian, atau langsung masukkan ke keranjang.</span>
+        </div>
+        <div class="presets-grid" id="signaturePresetsGrid"></div>
       </div>
 
       <div class="studio-workspace-grid">
-        <!-- Live Graphic Visualizer -->
+        <!-- Live Graphic Visualizer & Preview -->
         <div class="studio-visualizer-card">
           <div class="visualizer-header">
             <h3 class="visualizer-title">Custom Salad Wrap</h3>
-            <span class="visualizer-chip">Preview</span>
+            <span class="visualizer-chip">Live Preview</span>
           </div>
 
           <div class="studio-stage-box" id="wrap3DStage">
             <!-- Dynamic SVG injected via app.js -->
           </div>
 
+          <!-- Dynamic Selected Ingredient Chips -->
+          <div class="preview-meta-block">
+            <span class="preview-meta-label">Komposisi Pilihanmu</span>
+            <div class="preview-chips-wrap" id="selectedChipsRow"></div>
+          </div>
+
+          <!-- Dynamic Active Allergen Warnings -->
+          <div class="preview-meta-block">
+            <span class="preview-meta-label">Peringatan Alergen Aktif</span>
+            <div class="preview-allergens-wrap" id="activeAllergensRow"></div>
+          </div>
+
           <!-- Realtime Nutrition & Pricing HUD -->
           <div class="studio-hud-grid">
             <div class="hud-item">
               <span class="hud-label">Kalori</span>
-              <span class="hud-val" id="hudCals">410 kcal</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill" id="hudCalsBar" style="width: 63%;"></div></div>
+              <span class="hud-val" id="hudCals">363 kcal</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill" id="hudCalsBar" style="width: 56%;"></div></div>
             </div>
             <div class="hud-item">
               <span class="hud-label">Protein</span>
-              <span class="hud-val" id="hudProtein">32g</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill protein-fill" id="hudProteinBar" style="width: 58%;"></div></div>
+              <span class="hud-val" id="hudProtein">35.3g</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill protein-fill" id="hudProteinBar" style="width: 64%;"></div></div>
             </div>
             <div class="hud-item">
               <span class="hud-label">Serat</span>
-              <span class="hud-val" id="hudFiber">6g</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 50%;"></div></div>
+              <span class="hud-val" id="hudFiber">2.9g</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 24%;"></div></div>
             </div>
             <div class="hud-item highlighted">
               <span class="hud-label">Total</span>
@@ -161,17 +184,17 @@
           </div>
 
           <div class="quick-pick-row">
-            <button class="quick-pick-btn" onclick="surpriseMeWrap()">🎲 Surprise Me</button>
-            <button class="quick-pick-btn" onclick="healthiestWrap()">💪 Healthiest</button>
+            <button type="button" class="quick-pick-btn" onclick="surpriseMeWrap()">🎲 Acak Menu</button>
+            <button type="button" class="quick-pick-btn" onclick="healthiestWrap()">💪 Tinggi Protein</button>
           </div>
 
-          <button class="btn-gold" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomWrapToBag()">
-            <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
+          <button type="button" class="btn-gold" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomWrapToBag()">
+            <i data-lucide="plus-circle" style="width: 16px; height: 16px;" aria-hidden="true"></i>
             <span>Tambah ke Keranjang</span>
           </button>
         </div>
 
-        <!-- Controls Builder Accordion / Cards -->
+        <!-- Controls Builder Cards -->
         <div class="studio-controls-column">
           <!-- Step 1: Base Wrap -->
           <div class="control-group-block">
@@ -180,7 +203,7 @@
                 <span class="control-step-badge">01 • Tortilla</span>
                 <h3 class="control-title">Kulit Tortilla</h3>
               </div>
-              <span class="control-hint">Standar</span>
+              <span class="control-hint">Pilih 1</span>
             </div>
             <div class="ingredient-cards-grid" id="baseOptionsContainer" role="radiogroup" aria-label="Pilihan Kulit Tortilla"></div>
           </div>
@@ -194,7 +217,7 @@
               </div>
               <span class="control-hint">Pilih 1</span>
             </div>
-            <div class="ingredient-cards-grid" id="greensOptionsContainer" role="radiogroup" aria-label="Sayuran Segar Bersih"></div>
+            <div class="ingredient-cards-grid" id="greensOptionsContainer" role="radiogroup" aria-label="Sayuran Segar"></div>
           </div>
 
           <!-- Step 3: Salad Dressing -->
@@ -206,7 +229,7 @@
               </div>
               <span class="control-hint">Pilih 1</span>
             </div>
-            <div class="ingredient-cards-grid" id="dressingOptionsContainer" role="radiogroup" aria-label="Saus Salad Pilihan"></div>
+            <div class="ingredient-cards-grid" id="dressingOptionsContainer" role="radiogroup" aria-label="Pilihan Saus"></div>
           </div>
 
           <!-- Step 4: Ekstra Porsi Bahan Utama -->
@@ -218,14 +241,124 @@
               </div>
               <span class="control-hint">Opsional</span>
             </div>
-            <div class="ingredient-cards-grid" id="toppingsOptionsContainer" role="group" aria-label="Ekstra Porsi Bahan Utama"></div>
+            <div class="ingredient-cards-grid" id="toppingsOptionsContainer" role="group" aria-label="Tambahan Porsi"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ========================================================
+       NILAI NUTRISI & INFO ALERGEN SECTION
+       ======================================================== -->
+  <section class="nutrition-section" id="nutrisi">
+    <div class="container">
+      <div class="section-header-block">
+        <div class="section-tag emerald">
+          <i data-lucide="activity" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Transparansi Gizi</span>
+        </div>
+        <h2 class="section-title">Nilai Nutrisi &amp; <em>Info Alergen</em></h2>
+        <p class="section-subtext">Perkiraan nilai gizi dihitung berdasarkan referensi USDA FoodData Central dan label resmi bahan baku untuk 1 porsi standar Chicken Salad Wrap.</p>
+      </div>
 
+      <div class="nutrition-layout">
+        <!-- Left: Nutrition Facts Summary -->
+        <div class="nutrition-facts-card">
+          <div class="nutrition-card-head">
+            <div>
+              <span class="nutrition-kicker">Informasi Nilai Gizi</span>
+              <h3>Porsi Standar Chicken Salad Wrap</h3>
+              <p class="nutrition-serving-note">Takaran saji: <strong>1 gulungan (±265g)</strong> — Original Tortilla 8 inci, 100g dada ayam panggang, 50g romaine, 15ml Thousand Island.</p>
+            </div>
+            <span class="nutrition-cal-pill">363 kcal</span>
+          </div>
+
+          <div class="macro-cards-grid">
+            <div class="macro-tile">
+              <span class="macro-label">Energi / Kalori</span>
+              <strong class="macro-value">363 kcal</strong>
+              <span class="macro-sub">Seimbang &amp; mengenyangkan</span>
+            </div>
+            <div class="macro-tile highlight">
+              <span class="macro-label">Protein</span>
+              <strong class="macro-value">35,3 g</strong>
+              <span class="macro-sub">Dari 100g dada ayam fillet</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Karbohidrat</span>
+              <strong class="macro-value">28,5 g</strong>
+              <span class="macro-sub">Energi stabil untuk beraktivitas</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Lemak Total</span>
+              <strong class="macro-value">11,5 g</strong>
+              <span class="macro-sub">Dipanggang rendah minyak</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Serat Pangan</span>
+              <strong class="macro-value">2,9 g</strong>
+              <span class="macro-sub">Hingga 6,1 g dgn Whole Wheat</span>
+            </div>
+          </div>
+
+          <div class="nutrition-footnote">
+            <span>💡 Nilai nutrisi di builder di atas otomatis menyesuaikan saat kamu mengganti tortilla ke Whole Wheat, memilih Roasted Sesame / Tanpa Saus, atau menambah ekstra ayam (+15,5 g protein).</span>
+            <a href="#studio" class="nutrition-jump-link">Sesuaikan di Builder ↑</a>
+          </div>
+        </div>
+
+        <!-- Right: Portion Info & Allergens -->
+        <div class="nutrition-side-stack">
+          <div class="portion-info-box">
+            <div class="side-box-head">
+              <div class="side-box-icon">
+                <i data-lucide="package" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4>Info Porsi &amp; Penyimpanan</h4>
+                <span>Disiapkan segar sesuai pesanan</span>
+              </div>
+            </div>
+            <ul class="portion-bullets">
+              <li><strong>Berat bersih ±265g</strong> — ukuran pas dan mengenyangkan untuk makan siang atau camilan sehat.</li>
+              <li><strong>Dipotong dua rapi</strong> dalam wadah food-grade agar mudah disantap kapan saja.</li>
+              <li><strong>Daya tahan:</strong> paling nikmat dalam 3–4 jam di suhu ruang, atau tahan hingga 12 jam jika disimpan di kulkas.</li>
+            </ul>
+          </div>
+
+          <div class="allergen-info-box">
+            <div class="side-box-head">
+              <div class="side-box-icon warn">
+                <i data-lucide="alert-triangle" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4>Informasi Alergen</h4>
+                <span>Periksa kandungan bahan sebelum memesan</span>
+              </div>
+            </div>
+
+            <div class="allergen-badges-grid">
+              <div class="allergen-detail-item">
+                <span class="allergen-badge gluten">🌾 Gluten</span>
+                <p>Terdapat pada kulit tortilla gandum (Original maupun Whole Wheat).</p>
+              </div>
+              <div class="allergen-detail-item">
+                <span class="allergen-badge sesame">🌰 Wijen (Sesame)</span>
+                <p>Terdapat pada pilihan saus Roasted Sesame.</p>
+              </div>
+              <div class="allergen-detail-item">
+                <span class="allergen-badge dairy">🥚🥛 Telur &amp; Susu</span>
+                <p>Terdapat pada pilihan saus Thousand Island.</p>
+              </div>
+            </div>
+
+            <p class="allergen-safe-tip">Punya alergi wijen, telur, atau susu? Pilih opsi <strong>Tanpa Saus</strong> di Langkah 03 atau tulis permintaan saus dipisah pada catatan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ========================================================
        PHILOSOPHY & VALUE PILLARS
@@ -234,43 +367,60 @@
     <div class="container">
       <div class="section-header-block" style="text-align: center; max-width: 680px; margin: 0 auto;">
         <div class="section-tag emerald">
-          <i data-lucide="shield-check" style="width: 13px; height: 13px;"></i>
-          <span>Visi & Komitmen Kualitas</span>
+          <i data-lucide="shield-check" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Komitmen Kualitas</span>
         </div>
         <h2 class="section-title">Filosofi <em>Smoothie Therapy</em></h2>
-        <p class="section-subtext">Mengubah persepsi bahwa makanan sehat harus mahal atau membosankan menjadi praktis, bergizi, dan lezat.</p>
+        <p class="section-subtext">Kami ingin membuktikan bahwa makanan sehat tidak harus mahal atau hambar—cukup segar, praktis, dan ramah di kantong.</p>
       </div>
 
       <div class="philosophy-grid">
         <div class="philosophy-card">
           <div class="philosophy-icon-wrap">
-            <i data-lucide="heart" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="heart" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
-          <h3>1. Accessibility (Ramah Kantong)</h3>
-          <p>Disusun dengan mempertimbangkan harga yang terjangkau (rentang harga Rp 20.000–Rp 25.000) tanpa mengurangi kualitas bahan baku.</p>
+          <h3>1. Harga Bersahabat</h3>
+          <p>Mulai Rp 20.000 dengan porsi mengenyangkan, tanpa mengorbankan kualitas bahan baku segar setiap hari.</p>
         </div>
 
         <div class="philosophy-card">
           <div class="philosophy-icon-wrap" style="color: var(--gold); background: var(--gold-light); border-color: #e7d4be;">
-            <i data-lucide="check-circle" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="check-circle" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
-          <h3>2. Quality & Nutrition</h3>
-          <p>100% daging ayam fillet tanpa tulang segar (boneless chicken), selada romaine segar dicuci higienis, dan tanpa pengawet berbahaya.</p>
+          <h3>2. Bahan Segar &amp; Tinggi Protein</h3>
+          <p>100% dada ayam fillet tanpa tulang yang dipanggang gurih, dipadukan selada romaine dicuci bersih dan bebas pengawet.</p>
         </div>
 
         <div class="philosophy-card">
           <div class="philosophy-icon-wrap" style="color: var(--ruby); background: var(--ruby-soft); border-color: #f7cdd6;">
-            <i data-lucide="sparkles" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="sparkles" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
-          <h3>3. Aesthetic & Innovation</h3>
-          <p>Kemasan container rapi, modern, dan mudah dibawa saat istirahat sekolah, belajar kelompok, maupun berolahraga.</p>
+          <h3>3. Kemasan Praktis Siap Santap</h3>
+          <p>Dikemas rapi dalam wadah higienis yang mudah dibawa saat bekerja, olahraga, maupun aktivitas harianmu.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================
-       CART FOLIO DRAWER
+       MOBILE STICKY CART BAR (VISIBLE WHEN CART >= 1 ITEM)
+       ======================================================== -->
+  <div class="mobile-sticky-cart-bar" id="mobileStickyCartBar" aria-live="polite">
+    <div class="mobile-cart-summary">
+      <div class="mobile-cart-top">
+        <span class="mobile-cart-count-pill" id="mobileCartCount">0 item</span>
+        <span class="mobile-cart-savings" id="mobileCartSavings" style="display: none;"></span>
+      </div>
+      <strong class="mobile-cart-total" id="mobileCartTotal">Rp 0</strong>
+    </div>
+    <button type="button" class="mobile-cart-cta" onclick="openCartDrawer()">
+      <span>Lihat Keranjang</span>
+      <i data-lucide="arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ========================================================
+       CART DRAWER
        ======================================================== -->
   <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="closeCartDrawer()"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Pre-Order">
@@ -279,7 +429,7 @@
         <h3>Keranjang Pre-Order</h3>
         <span style="font-size: 0.68rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;">Smoothie Therapy</span>
       </div>
-      <button class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Tutup keranjang">✕</button>
+      <button type="button" class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Tutup keranjang">✕</button>
     </div>
 
     <div class="drawer-items-list" id="cartDrawerItemsList"></div>
@@ -294,94 +444,61 @@
         <span>Total Bayar</span>
         <span id="drawerGrandTotal" style="color: var(--ink);">Rp 0</span>
       </div>
-      <button class="btn-gold btn-checkout-folio" onclick="openCheckoutModal()">
-        <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+      <button type="button" class="btn-gold btn-checkout-folio" onclick="openCheckoutModal()">
+        <i data-lucide="send" style="width: 15px; height: 15px;" aria-hidden="true"></i>
         <span>Lanjut ke Formulir Pre-Order →</span>
       </button>
     </div>
   </aside>
 
   <!-- ========================================================
-       SLEEK MINIMALIST PRE-ORDER MODAL
+       PRE-ORDER CHECKOUT MODAL
        ======================================================== -->
   <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
     <div class="sleek-checkout-sheet">
       <div class="checkout-sheet-header">
         <div class="sheet-title-group">
-          <h3 id="checkoutModalTitle">Konfirmasi Wrap</h3>
+          <h3 id="checkoutModalTitle">Konfirmasi Pesanan Wrap</h3>
           <div class="sheet-summary-badge emerald-badge">
-            <span id="checkoutBadgeCount">1 Wrap</span>
+            <span id="checkoutBadgeCount">1 Porsi</span>
             <span>•</span>
             <span id="checkoutBadgeTotal">Rp 20.000</span>
           </div>
         </div>
-        <button class="sheet-close-btn" onclick="closeCheckoutModal()" aria-label="Tutup">✕</button>
+        <button type="button" class="sheet-close-btn" onclick="closeCheckoutModal()" aria-label="Tutup">✕</button>
       </div>
 
       <!-- Quick Item Chips Preview -->
       <div class="sheet-quick-preview" id="checkoutMiniList"></div>
       <div id="checkoutComboBanner"></div>
 
-      <!-- Compact 2-Col Input for Name & Address -->
+      <!-- Compact 2-Col Input for Name & Delivery Location -->
       <div class="checkout-grid-2col">
         <div class="sleek-input-field">
           <label for="recipientNameInput">Nama Pemesan *</label>
           <input type="text" id="recipientNameInput" autocomplete="name" required placeholder="Nama lengkap">
         </div>
         <div class="sleek-input-field">
-          <label for="deliveryAddressInput">Alamat Pengiriman *</label>
-          <input type="text" id="deliveryAddressInput" autocomplete="street-address" required placeholder="Alamat jalan / no. rumah">
+          <label for="deliveryAddressInput">Alamat / Lokasi *</label>
+          <input type="text" id="deliveryAddressInput" autocomplete="street-address" required placeholder="Alamat lengkap / patokan lokasi">
         </div>
       </div>
 
-      <!-- Optional Catatan -->
+      <!-- Optional Catatan & Preferred Time -->
       <div class="sleek-input-field">
-        <label for="orderNotesInput">Catatan (Opsional)</label>
-        <input type="text" id="orderNotesInput" placeholder="Misal: saus dipisah, tanpa lada">
+        <label for="orderNotesInput">Catatan &amp; Jadwal yang Diinginkan (Opsional)</label>
+        <input type="text" id="orderNotesInput" placeholder="Misal: kirim jam 14:00, saus dipisah, atau atur via WA">
       </div>
 
-      <!-- Pickup Batch / Time Slot Picker -->
+      <!-- Payment Info (Transfer Only via WhatsApp) -->
       <div class="sleek-control-group">
-        <label id="batchGroupLabel">Batch Pengambilan</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="batchGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="batch_1" onclick="setPickupBatch('batch-1')">
-            <span class="seg-title">☀️ Istirahat 1</span>
-            <span class="seg-time">09:30 – 10:00</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_2" onclick="setPickupBatch('batch-2')">
-            <span class="seg-title">🌤️ Istirahat 2</span>
-            <span class="seg-time">12:00 – 12:30</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_3" onclick="setPickupBatch('batch-3')">
-            <span class="seg-title">🎒 Pulang</span>
-            <span class="seg-time">14:30 – 15:30</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Segmented Payment Selector -->
-      <div class="sleek-control-group">
-        <label id="payMethodGroupLabel">Metode Pembayaran</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="payMethodGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="pay_qris" onclick="setPaymentMethod('qris')">
-            <span class="seg-title">⚡ QRIS</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_transfer" onclick="setPaymentMethod('transfer')">
-            <span class="seg-title">🏦 Transfer</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_cash" onclick="setPaymentMethod('cash')">
-            <span class="seg-title">💵 Tunai (Sekolah)</span>
-          </button>
-        </div>
-        <div class="sleek-pay-hint" id="payHintText">
-          ⚡ Scan QRIS via GoPay, BCA, Livin, Dana, atau ShopeePay.
-        </div>
+        <label>Metode Pembayaran</label>
         <div id="instantPayBox"></div>
       </div>
 
       <!-- Sleek Action Button -->
-      <button class="btn-sleek-checkout" id="btnSubmitOrder" onclick="executeOrderPayment()">
-        <span>Kirim Pre-Order ke WhatsApp</span>
+      <button type="button" class="btn-sleek-checkout" id="btnSubmitOrder" onclick="executeOrderPayment()">
+        <span>Pesan &amp; Atur Jadwal di WhatsApp</span>
         <strong id="btnPriceTag">Rp 20.000</strong>
       </button>
     </div>
@@ -392,33 +509,33 @@
        ======================================================== -->
   <div class="modal-overlay" id="trackerModal" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
     <div class="modal-card" style="max-width: 480px; text-align: center;">
-      <button class="modal-close-x" onclick="closeTrackerModal()" aria-label="Tutup">✕</button>
+      <button type="button" class="modal-close-x" onclick="closeTrackerModal()" aria-label="Tutup">✕</button>
       <div class="section-tag emerald" style="margin-bottom: 8px;">
         <i data-lucide="check-circle" style="width: 12px; height: 12px;" aria-hidden="true"></i>
-        <span>Pre-Order Terkirim!</span>
+        <span>Pesanan Terkirim!</span>
       </div>
       <h3 id="trackerModalTitle" style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--ink); margin-bottom: 4px;">Tiket Pesanan Chicken Wrap</h3>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi langsung ke panitia P8.</p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi transfer dan jadwal langsung bersama tim Smoothie Therapy.</p>
 
       <!-- Scannable Ticket Summary -->
       <div style="background: var(--bg-secondary); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 18px;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Kode Pesanan:</span>
-          <strong style="color: var(--emerald);" id="trackerOrderCode">#WRAP-P8-1001</strong>
+          <strong style="color: var(--emerald);" id="trackerOrderCode">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Nama Pemesan:</span>
           <strong style="color: var(--ink);" id="trackerStudentText">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Alamat Pengiriman:</span>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
+          <span style="color: var(--text-muted);">Alamat / Lokasi:</span>
           <strong style="color: var(--ink);" id="trackerAddressText">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Batch Pengambilan:</span>
-          <strong style="color: var(--emerald);" id="trackerBatchText">-</strong>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
+          <span style="color: var(--text-muted);">Pembayaran:</span>
+          <strong style="color: var(--emerald);">Transfer (via WhatsApp)</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); gap: 10px;">
           <span style="color: var(--text-muted);">Total Bayar:</span>
           <strong style="color: var(--ink); font-size: 1rem;" id="trackerTotalText">Rp 0</strong>
         </div>
@@ -426,50 +543,58 @@
 
       <div id="trackerPayBox" style="margin-bottom: 14px;"></div>
 
-      <button class="btn-gold" style="width: 100%; justify-content: center;" onclick="closeTrackerModal()">
-        <span>Selesai & Kembali ke Atelier</span>
+      <button type="button" class="btn-gold" style="width: 100%; justify-content: center;" onclick="closeTrackerModal()">
+        <span>Selesai &amp; Kembali ke Studio</span>
       </button>
     </div>
   </div>
 
   <!-- ========================================================
-       CONCIERGE CHATBOX (WHATSAPP & FAQ)
+       CONCIERGE CHATBOX (WHATSAPP & QUICK FAQ)
        ======================================================== -->
-  <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Panitia P8" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Panitia P8">
+  <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Smoothie Therapy" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Smoothie Therapy">
     <div class="concierge-live-dot" aria-hidden="true"></div>
-    <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Panitia P8</span>
+    <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Admin</span>
   </div>
 
-  <div class="concierge-window" id="conciergeWindow">
+  <div class="concierge-window" id="conciergeWindow" role="dialog" aria-label="Tanya Smoothie Therapy">
     <div class="concierge-header">
       <div>
-        <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Concierge</h4>
-        <span style="font-size: 0.68rem; color: var(--emerald); font-weight: 600;">● Tim Panitia P8 Siaga</span>
+        <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Care</h4>
+        <span style="font-size: 0.68rem; color: var(--emerald); font-weight: 600;">● Siap Membantu Pesananmu</span>
       </div>
-      <button onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
+      <button type="button" onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
     </div>
 
     <!-- Direct Social Connections -->
     <div class="concierge-quick-links">
-      <a href="https://wa.me/628118411410?text=Halo%20Tim%20Smoothie%20Therapy%2C%20saya%20ingin%20bertanya%20tentang%20Chicken%20Salad%20Wrap" target="_blank" rel="noopener" class="link-whatsapp">
-        <span>💬 WhatsApp Panitia</span>
+      <a href="https://wa.me/628118411410?text=Halo%20Smoothie%20Therapy%2C%20saya%20ingin%20bertanya%20tentang%20Chicken%20Salad%20Wrap." target="_blank" rel="noopener" class="link-whatsapp">
+        <span>💬 Chat WhatsApp</span>
       </a>
       <a href="https://instagram.com" target="_blank" rel="noopener" class="link-instagram">
-        <span>📸 Instagram @smoothietherapy</span>
+        <span>📸 Instagram</span>
       </a>
+    </div>
+
+    <!-- Quick-Reply FAQ Buttons -->
+    <div class="concierge-faq-chips" aria-label="Pertanyaan Cepat">
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('tahan')">Berapa lama tahan?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('bayar')">Cara bayar &amp; atur waktu?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('porsi')">Porsinya seberapa besar?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('tanpa-saus')">Bisa tanpa saus?</button>
     </div>
 
     <!-- Messages Body -->
     <div class="concierge-messages-body" id="conciergeMessagesBody">
       <div class="chat-msg bot">
-        Halo! Ada yang bisa kami bantu seputar Chicken Salad Wrap, info porsi, atau metode bayar QRIS?
+        Halo! Pilih pertanyaan cepat di atas atau ketik pertanyaanmu tentang Chicken Salad Wrap, waktu pengiriman, maupun cara pembayaran.
       </div>
     </div>
 
     <!-- Input Row -->
     <div class="concierge-input-row">
-      <input type="text" class="concierge-chat-input" id="conciergeChatInput" aria-label="Tulis pesan pertanyaan" placeholder="Tanya tentang porsi, harga, pengiriman..." onkeydown="handleConciergeKey(event)">
-      <button onclick="sendConciergeMessage()" style="color: var(--emerald); font-size: 0.82rem; font-weight: 700;">Kirim</button>
+      <input type="text" class="concierge-chat-input" id="conciergeChatInput" aria-label="Tulis pesan pertanyaan" placeholder="Ketik pertanyaanmu di sini..." onkeydown="handleConciergeKey(event)">
+      <button type="button" onclick="sendConciergeMessage()" style="color: var(--emerald); font-size: 0.82rem; font-weight: 700;">Kirim</button>
     </div>
   </div>
 
@@ -477,13 +602,13 @@
        FOOTER
        ======================================================== -->
   <footer>
-    <div class="container" style="text-align: center; padding: 40px 0;">
-      <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Artisanal Healthy Salad Wraps.</p>
+    <div class="container" style="text-align: center; padding-top: 40px; padding-bottom: 40px;">
+      <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Chicken Salad Wrap Segar &amp; Bergizi.</p>
       
-      <div style="margin-top: 14px; display: flex; justify-content: center; gap: 20px; font-size: 0.82rem; font-weight: 600;">
-        <a href="../index.html" style="color: var(--ink);">← Beranda Utama Smoothie Therapy</a>
-        <span>•</span>
-        <a href="../smoothie-bowls/index.html" style="color: var(--ruby);">Smoothie Bowls &amp; Malibu Mango Atelier →</a>
+      <div style="margin-top: 14px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 20px; font-size: 0.82rem; font-weight: 600;">
+        <a href="../index.html" style="color: var(--ink);">← Beranda Smoothie Therapy</a>
+        <span aria-hidden="true">•</span>
+        <a href="../smoothie-bowls/index.html" style="color: var(--ruby);">Smoothie Bowl &amp; Malibu Mango →</a>
       </div>
     </div>
   </footer>

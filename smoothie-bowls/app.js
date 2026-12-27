@@ -99,8 +99,6 @@ let currentBowl = {
 
 let orderBag = window.SmoothieStore ? SmoothieStore.getCart() : [];
 let activeOrderRecord = null;
-let selectedBatch = window.SmoothieStore ? SmoothieStore.getSelectedBatch() : 'batch-1';
-let selectedPaymentMethod = 'qris';
 
 window.addEventListener('storage', (e) => {
   if (window.SmoothieStore && e.key === SmoothieStore.CART_KEY) {
@@ -753,7 +751,7 @@ function renderCheckoutMiniList() {
 
   const payBox = document.getElementById('instantPayBox');
   if (payBox) {
-    payBox.innerHTML = SmoothieStore.renderPaymentCardHtml(selectedPaymentMethod, formatRupiah(totals.finalTotal), true);
+    payBox.innerHTML = SmoothieStore.renderPaymentCardHtml('transfer', formatRupiah(totals.finalTotal));
   }
 
   if (miniList) {
@@ -783,57 +781,12 @@ function openCheckoutModal() {
     addCustomBowlToBag();
   }
   closeCartDrawer();
-  setPickupBatch(selectedBatch);
-  setPaymentMethod(selectedPaymentMethod);
   renderCheckoutMiniList();
   document.getElementById('checkoutModal')?.classList.add('open');
 }
 
 function closeCheckoutModal() {
   document.getElementById('checkoutModal')?.classList.remove('open');
-}
-
-function setPickupBatch(batchId) {
-  selectedBatch = SmoothieStore.setSelectedBatch(batchId);
-  const map = { 'batch-1': 'batch_1', 'batch-2': 'batch_2', 'batch-3': 'batch_3' };
-  Object.keys(map).forEach(k => {
-    const el = document.getElementById(map[k]);
-    if (el) {
-      const active = k === selectedBatch;
-      el.classList.toggle('active', active);
-      el.setAttribute('aria-checked', String(active));
-    }
-  });
-}
-
-function setPaymentMethod(method) {
-  selectedPaymentMethod = method;
-  ['qris', 'transfer', 'cash'].forEach(m => {
-    const el = document.getElementById(`pay_${m}`);
-    if (el) {
-      const active = m === method;
-      el.classList.toggle('active', active);
-      el.setAttribute('aria-checked', String(active));
-    }
-  });
-
-  const hints = {
-    'qris': '⚡ Scan kode QRIS di bawah via GoPay, BCA, Livin, Dana, atau ShopeePay.',
-    'transfer': '🏦 Salin nomor rekening / e-wallet di bawah & kirim bukti transfer di WhatsApp.',
-    'cash': '💵 Catatan: Pembayaran tunai HANYA berlaku bagi yang bisa datang langsung ke sekolah / transaksi di booth.'
-  };
-
-  const hintEl = document.getElementById('payHintText');
-  if (hintEl) {
-    hintEl.textContent = hints[method] || '';
-    hintEl.style.color = method === 'cash' ? '#92400e' : '#6e6259';
-  }
-
-  const totals = SmoothieStore.calculateTotals(orderBag);
-  const payBox = document.getElementById('instantPayBox');
-  if (payBox) {
-    payBox.innerHTML = SmoothieStore.renderPaymentCardHtml(method, formatRupiah(totals.finalTotal), true);
-  }
 }
 
 function updateCheckoutTotal() {
@@ -847,7 +800,7 @@ function updateCheckoutTotal() {
 function executeOrderPayment() {
   const customerName = document.getElementById('recipientNameInput')?.value?.trim();
   const deliveryAddress = document.getElementById('deliveryAddressInput')?.value?.trim();
-  const notes = document.getElementById('orderNotesInput')?.value?.trim() || 'Tanpa catatan khusus';
+  const notes = document.getElementById('orderNotesInput')?.value?.trim() || 'Jadwal & catatan dibahas di WhatsApp';
 
   if (!customerName) {
     alert('Silakan masukkan nama lengkap Anda.');
@@ -856,45 +809,40 @@ function executeOrderPayment() {
   }
 
   if (!deliveryAddress) {
-    alert('Silakan masukkan Alamat Pengiriman Anda.');
+    alert('Silakan masukkan Alamat / Lokasi Anda.');
     document.getElementById('deliveryAddressInput')?.focus();
     return;
   }
 
   orderBag = SmoothieStore.getCart();
   const totals = SmoothieStore.calculateTotals(orderBag);
-  const batchInfo = SmoothieStore.getBatchInfo(selectedBatch);
-  const orderCode = '#BOWL-P8-' + Math.floor(1000 + Math.random() * 9000);
-
-  const paymentMap = {
-    'qris': 'QRIS (E-Wallet / M-Banking)',
-    'transfer': 'Transfer Bank / E-Wallet Panitia P8',
-    'cash': 'Tunai (Khusus datang langsung ke sekolah)'
-  };
+  const orderCode = SmoothieStore.generateOrderCode ? SmoothieStore.generateOrderCode('ST-BOWL') : ('#ST-BOWL-' + Math.floor(1000 + Math.random() * 9000));
+  const paymentLabel = 'Transfer (Detail & konfirmasi via WhatsApp)';
 
   const now = new Date();
-  const timeStr = `${now.getDate()} Nov, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const datePart = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  const timeStr = `${datePart}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   activeOrderRecord = {
     code: orderCode,
     time: timeStr,
     name: customerName,
     address: deliveryAddress,
-    batch: batchInfo.short,
-    batchLabel: batchInfo.label,
-    payMethod: selectedPaymentMethod,
-    payment: paymentMap[selectedPaymentMethod] || 'QRIS',
+    payment: paymentLabel,
     notes: notes,
     items: [...orderBag],
     total: totals.finalTotal,
     discount: totals.discount
   };
 
-  // Structured WhatsApp message
-  let orderItemsText = activeOrderRecord.items.map((it, idx) => `${idx + 1}. ${it.qty || 1}x ${it.title} (${formatRupiah(it.price)})`).join('%0A');
-  const promoLine = totals.discount > 0 ? `%0APromo%20Combo:%20-${encodeURIComponent(formatRupiah(totals.discount))}%20(${encodeURIComponent(totals.promoBadges.join(', '))})` : '';
+  const detailedItemsLines = activeOrderRecord.items.map((it, idx) => {
+    const qty = it.qty || 1;
+    const descLine = it.desc ? `\n   • Detail: ${it.desc}` : '';
+    const extraLine = it.toppings ? `\n   • ${it.toppings}` : '';
+    return `${idx + 1}. ${qty}x ${it.title} — ${formatRupiah(it.price)}${descLine}${extraLine}`;
+  }).join('\n');
+  const promoLine = totals.discount > 0 ? `\nPromo Combo: -${formatRupiah(totals.discount)} (${totals.promoBadges.join(', ')})` : '';
 
-  // Auto-send order directly to Google Sheets Webhook & Local Order Manager
   const webhookPayload = {
     code: orderCode,
     time: timeStr,
@@ -903,12 +851,11 @@ function executeOrderPayment() {
     items: activeOrderRecord.items.map(it => `${it.qty || 1}x ${it.title}`).join(', '),
     qty: totals.totalQty,
     total: totals.finalTotal,
-    payment: activeOrderRecord.payment,
-    pay: activeOrderRecord.payment,
-    batch: batchInfo.short,
+    payment: paymentLabel,
+    pay: paymentLabel,
     address: deliveryAddress,
-    notes: `${notes} [Batch: ${batchInfo.short}]${totals.discount > 0 ? ' [Auto-Combo -' + formatRupiah(totals.discount) + ']' : ''}`,
-    status: 'LUNAS / PAID',
+    notes: `${notes}${totals.discount > 0 ? ' [Auto-Combo -' + formatRupiah(totals.discount) + ']' : ''}`,
+    status: 'MENUNGGU KONFIRMASI',
     stage: 'Antrean'
   };
   SmoothieStore.pushLiveOrder(webhookPayload);
@@ -923,7 +870,24 @@ function executeOrderPayment() {
     console.warn('GSheet Auto-Input Warning:', err);
   }
 
-  const waMessage = `Halo%20Tim%20Smoothie%20Therapy!%0A%0ASaya%20ingin%20melakukan%20Pre-Order%20Smoothie%2FBowl:%0A----------------------------%0AKode%20Pesanan:%20${encodeURIComponent(orderCode)}%0ANama:%20${encodeURIComponent(customerName)}%0AAlamat%20Pengiriman:%20${encodeURIComponent(deliveryAddress)}%0ABatch:%20${encodeURIComponent(batchInfo.label)}%0AMetode%20Bayar:%20${encodeURIComponent(activeOrderRecord.payment)}%0A%0ARincian%20Pesanan:%0A${orderItemsText}${promoLine}%0A%0ACatatan:%20${encodeURIComponent(notes)}%0ATotal:%20${encodeURIComponent(formatRupiah(totals.finalTotal))}%0A----------------------------%0AMohon%20konfirmasi%20pesanan%20saya.%20Terima%20kasih!`;
+  const plainWaText = [
+    'Halo Tim Smoothie Therapy!',
+    '',
+    'Saya ingin memesan Smoothie / Bowl:',
+    '----------------------------',
+    `Kode Pesanan: ${orderCode}`,
+    `Nama Pemesan: ${customerName}`,
+    `Alamat / Lokasi: ${deliveryAddress}`,
+    `Metode Bayar: ${paymentLabel}`,
+    '',
+    'Rincian Pesanan:',
+    detailedItemsLines + promoLine,
+    '',
+    `Catatan / Jadwal: ${notes}`,
+    `Total Bayar: ${formatRupiah(totals.finalTotal)}`,
+    '----------------------------',
+    'Mohon info detail transfer dan konfirmasi jadwal pesanan saya ya. Terima kasih!'
+  ].join('\n');
 
   closeCheckoutModal();
   orderBag = SmoothieStore.clearCart();
@@ -931,24 +895,21 @@ function executeOrderPayment() {
 
   launchTrackerModal(activeOrderRecord);
 
-  // Open WhatsApp in new tab
-  window.open(`https://wa.me/628118411410?text=${waMessage}`, '_blank');
+  window.open(`https://wa.me/628118411410?text=${encodeURIComponent(plainWaText)}`, '_blank', 'noopener');
 }
 
 function launchTrackerModal(order) {
   const codeEl = document.getElementById('trackerOrderCode');
   const addressEl = document.getElementById('trackerAddressText');
   const studentEl = document.getElementById('trackerStudentText');
-  const batchEl = document.getElementById('trackerBatchText');
   const totalEl = document.getElementById('trackerTotalText');
   const payBox = document.getElementById('trackerPayBox');
 
   if (codeEl) codeEl.textContent = order.code;
   if (addressEl) addressEl.textContent = order.address;
   if (studentEl) studentEl.textContent = order.name;
-  if (batchEl) batchEl.textContent = order.batchLabel || order.batch || '-';
   if (totalEl) totalEl.textContent = formatRupiah(order.total);
-  if (payBox) payBox.innerHTML = SmoothieStore.renderPaymentCardHtml(order.payMethod, formatRupiah(order.total), true);
+  if (payBox) payBox.innerHTML = SmoothieStore.renderPaymentCardHtml('transfer', formatRupiah(order.total));
 
   document.getElementById('trackerModal')?.classList.add('open');
 }
@@ -993,12 +954,12 @@ function sendConciergeMessage() {
       botDiv.textContent = "Harga smoothie bowl & minuman racikan Malibu Mango berkisar antara Rp 15.000 hingga Rp 25.000 sesuai kustomisasi pilihan Anda!";
     } else if (lower.includes('mango') || lower.includes('malibu')) {
       botDiv.textContent = "Malibu Mango adalah minuman smoothie tropis dalam botol dari campuran mangga, pisang, nanas, santan gurih, madu murni, dan es segar!";
-    } else if (lower.includes('batch') || lower.includes('jadwal') || /\bpo\b/.test(lower)) {
-      botDiv.textContent = "Pesanan disiapkan segar per batch Pre-Order menggunakan 100% buah beku asli dan madu murni alami.";
+    } else if (lower.includes('jadwal') || lower.includes('waktu') || lower.includes('jam') || lower.includes('bayar') || lower.includes('transfer')) {
+      botDiv.textContent = "Waktu pengiriman/pengambilan dan detail pembayaran transfer bisa langsung kita atur fleksibel lewat WhatsApp setelah kamu kirim pesanan!";
     } else if (lower.includes('buah') || lower.includes('bahan')) {
       botDiv.textContent = "Kami menggunakan 100% buah beku asli (frozen strawberry, banana, mango, pineapple) tanpa pemanis buatan berlebih atau bahan pengawet!";
     } else {
-      botDiv.textContent = "Halo! Silakan pilih menu di atas atau chat langsung panitia P8 kami di WhatsApp jika ada pertanyaan!";
+      botDiv.textContent = "Halo! Silakan pilih menu di atas atau chat langsung tim Smoothie Therapy di WhatsApp jika ada pertanyaan!";
     }
 
     body.appendChild(botDiv);

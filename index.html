@@ -98,7 +98,7 @@
     .container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 clamp(24px, 4vw, 44px);
     }
 
     /* =====================================================================
@@ -1809,13 +1809,13 @@
 <body>
 
   <!-- Top Announcement Marquee Strip -->
-  <div class="announcement-bar" aria-label="Info Promo & Batch">
+  <div class="announcement-bar" aria-label="Info Promo">
     <div class="announcement-track">
-      <span class="announcement-item"><span class="announcement-dot"></span> Fresh Batch Pre-Order Dibuka</span>
+      <span class="announcement-item"><span class="announcement-dot"></span> Fresh Made-to-Order Setiap Hari</span>
       <span class="announcement-item"><span class="announcement-dot"></span> 100% Buah Beku Asli &amp; Ayam Boneless</span>
       <span class="announcement-item"><span class="announcement-dot"></span> Auto-Combo Hemat Hingga Rp 10.000</span>
       <span class="announcement-item"><span class="announcement-dot"></span> Harga Bersahabat Rp 15k – Rp 25k</span>
-      <span class="announcement-item"><span class="announcement-dot"></span> Fresh Batch Pre-Order Dibuka</span>
+      <span class="announcement-item"><span class="announcement-dot"></span> Fresh Made-to-Order Setiap Hari</span>
       <span class="announcement-item"><span class="announcement-dot"></span> 100% Buah Beku Asli &amp; Ayam Boneless</span>
       <span class="announcement-item"><span class="announcement-dot"></span> Auto-Combo Hemat Hingga Rp 10.000</span>
       <span class="announcement-item"><span class="announcement-dot"></span> Harga Bersahabat Rp 15k – Rp 25k</span>
@@ -1870,7 +1870,7 @@
         </h1>
 
         <p class="hero-desc">
-          Smoothie bowls kental seperti gelato, tropical mango blends dingin, dan toasted chicken salad wraps dari 100% bahan segar—dibuat per batch agar selalu renyah, manis alami, dan ramah di kantong.
+          Smoothie bowls kental seperti gelato, tropical mango blends dingin, dan toasted chicken salad wraps dari 100% bahan segar—dibuat segar sesuai pesanan agar selalu renyah, manis alami, dan ramah di kantong.
         </p>
 
         <div class="hero-actions">
@@ -1898,8 +1898,8 @@
             <span class="chip-label">Buah Beku &amp; Boneless</span>
           </div>
           <div class="hero-price-chip">
-            <span class="chip-price">Fresh Batch</span>
-            <span class="chip-label">Dibuat Sesuai PO</span>
+            <span class="chip-price">Fleksibel</span>
+            <span class="chip-label">Atur Jadwal via WA</span>
           </div>
         </div>
       </div>
@@ -1911,7 +1911,7 @@
             <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=900&q=80" alt="Smoothie Therapy Signature Bowls" class="hero-card-img">
             <div class="hero-floating-stamp">
               <span class="hero-stamp-dot"></span>
-              <span>Pre-Order Batch 1, 2 &amp; Pulang Dibuka</span>
+              <span>Dibuat Segar • Atur Jadwal via WhatsApp</span>
             </div>
           </div>
           <div class="hero-card-caption-bar">
@@ -2342,82 +2342,50 @@
         </div>
       </div>
       <div class="sleek-input-field">
-        <label for="custAddressInput">Alamat Pengiriman *</label>
-        <input type="text" id="custAddressInput" autocomplete="street-address" required placeholder="Alamat jalan / no. rumah / kelas / gedung">
+        <label for="custAddressInput">Alamat / Lokasi Pengiriman *</label>
+        <input type="text" id="custAddressInput" autocomplete="street-address" required placeholder="Alamat lengkap / patokan lokasi">
       </div>
 
       <div class="sleek-input-field">
-        <label for="custNotesInput">Catatan (Opsional)</label>
-        <input type="text" id="custNotesInput" placeholder="Misal: saus dipisah, tanpa es">
+        <label for="custNotesInput">Catatan &amp; Jadwal yang Diinginkan (Opsional)</label>
+        <input type="text" id="custNotesInput" placeholder="Misal: kirim jam 14:00, saus dipisah, atau atur via WA">
       </div>
 
       <div class="sleek-control-group">
-        <label id="batchGroupLabel">Batch Pengambilan</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="batchGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="batch_1" onclick="selectBatch('batch-1')">
-            <span class="seg-title">☀️ Istirahat 1</span>
-            <span class="seg-time">09:30 – 10:00</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_2" onclick="selectBatch('batch-2')">
-            <span class="seg-title">🌤️ Istirahat 2</span>
-            <span class="seg-time">12:00 – 12:30</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_3" onclick="selectBatch('batch-3')">
-            <span class="seg-title">🎒 Pulang</span>
-            <span class="seg-time">14:30 – 15:30</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="sleek-control-group">
-        <label id="payMethodGroupLabel">Metode Pembayaran</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="payMethodGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="pay_qris" onclick="selectPay('qris')">
-            <span class="seg-title">⚡ QRIS</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_transfer" onclick="selectPay('transfer')">
-            <span class="seg-title">🏦 Transfer</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_cash" onclick="selectPay('cash')">
-            <span class="seg-title">💵 Tunai (Sekolah)</span>
-          </button>
-        </div>
-        <div class="sleek-pay-hint" id="payHintText">
-          ⚡ Scan QRIS via GoPay, BCA, Livin, Dana, atau ShopeePay.
-        </div>
+        <label>Metode Pembayaran</label>
         <div id="instantPayBox"></div>
       </div>
 
       <button class="btn-sleek-checkout" id="btnSubmitPO" onclick="submitPreOrder()">
-        <span>Kirim Pre-Order ke WhatsApp</span>
+        <span>Pesan &amp; Atur Jadwal di WhatsApp</span>
         <strong id="btnPriceTag">Rp 0</strong>
       </button>
     </div>
   </div>
 
-  <!-- Order Success & Instant Payment Ticket Modal -->
+  <!-- Order Success Ticket Modal -->
   <div class="modal-overlay" id="mainTrackerModal" role="dialog" aria-modal="true" aria-labelledby="mainTrackerTitle">
     <div class="sleek-checkout-sheet" style="text-align: center;">
       <div class="checkout-sheet-header" style="justify-content: center; position: relative;">
         <div class="sheet-title-group">
-          <div style="font-size: 0.7rem; font-weight: 700; color: var(--sage); text-transform: uppercase; letter-spacing: 0.14em;">✅ Pre-Order Terkirim</div>
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--sage); text-transform: uppercase; letter-spacing: 0.14em;">✅ Pesanan Terkirim</div>
           <h3 id="mainTrackerTitle" style="margin-top: 3px;">Tiket Pesanan Smoothie Therapy</h3>
         </div>
         <button class="sheet-close-btn" onclick="closeMainTrackerModal()" aria-label="Tutup" style="position: absolute; right: 0; top: 0;">✕</button>
       </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">WhatsApp telah dibuka. Selesaikan pembayaran di bawah dan kirim bukti transfer di chat WhatsApp.</p>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">WhatsApp telah dibuka. Detail transfer dan jadwal pengiriman akan dikonfirmasi langsung oleh tim Smoothie Therapy di chat WhatsApp.</p>
       <div style="background: var(--bg-cream); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Kode PO:</span>
-          <strong style="color: var(--ink);" id="mainTrackerCode">#PO-P8-1001</strong>
+          <span style="color: var(--text-muted);">Kode Pesanan:</span>
+          <strong style="color: var(--ink);" id="mainTrackerCode">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Pemesan:</span>
           <strong style="color: var(--ink);" id="mainTrackerName">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Batch Pengambilan:</span>
-          <strong style="color: var(--sage);" id="mainTrackerBatch">-</strong>
+          <span style="color: var(--text-muted);">Pembayaran:</span>
+          <strong style="color: var(--sage);">Transfer (via WhatsApp)</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
           <span style="color: var(--text-muted);">Total Bayar:</span>
@@ -2467,9 +2435,9 @@
   </div>
 
   <!-- Floating Concierge Chat Pill -->
-  <div class="floating-concierge-pill" role="button" tabindex="0" aria-label="Hubungi Panitia P8 di WhatsApp" onclick="openConciergeWhatsApp()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openConciergeWhatsApp();}" title="Hubungi Panitia P8 di WhatsApp">
+  <div class="floating-concierge-pill" role="button" tabindex="0" aria-label="Hubungi Smoothie Therapy di WhatsApp" onclick="openConciergeWhatsApp()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openConciergeWhatsApp();}" title="Hubungi Smoothie Therapy di WhatsApp">
     <div class="concierge-live-dot" aria-hidden="true"></div>
-    <span style="font-size: 0.8rem; font-weight: 700;">Chat Panitia P8</span>
+    <span style="font-size: 0.8rem; font-weight: 700;">Tanya via WhatsApp</span>
   </div>
 
   <!-- Editorial White Footer -->
@@ -2479,7 +2447,7 @@
         <div>
           <span class="brand-title" style="display: block; margin-bottom: 10px;">Smoothie Therapy</span>
           <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 340px; line-height: 1.65;">
-            Menghadirkan gaya hidup sehat yang praktis, bernutrisi, dan terjangkau—dibuat segar per batch dari buah asli &amp; ayam boneless pilihan.
+            Menghadirkan gaya hidup sehat yang praktis, bernutrisi, dan terjangkau—dibuat segar sesuai pesanan dari buah asli &amp; ayam boneless pilihan.
           </p>
         </div>
 
@@ -2516,7 +2484,7 @@
 
   <!-- Toastify JS -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-  <!-- Shared Unified Cart, Auto-Combo, Batch & Payment Engine -->
+  <!-- Shared Unified Cart, Auto-Combo & WhatsApp Payment Engine -->
   <script src="./shared/cart-store.js"></script>
   <script src="./shared/motion.js"></script>
 
@@ -2524,8 +2492,6 @@
   <script>
     // Unified Persistent State (synced across index, salad studio, and bowl studio)
     let cart = SmoothieStore.getCart();
-    let selectedBatchId = SmoothieStore.getSelectedBatch();
-    let selectedPayMethod = 'qris';
 
     function formatRupiah(num) {
       return 'Rp ' + Number(num).toLocaleString('id-ID');
@@ -2716,7 +2682,7 @@
 
       const payBox = document.getElementById('instantPayBox');
       if (payBox) {
-        payBox.innerHTML = SmoothieStore.renderPaymentCardHtml(selectedPayMethod, formatRupiah(totals.finalTotal), false);
+        payBox.innerHTML = SmoothieStore.renderPaymentCardHtml('transfer', formatRupiah(totals.finalTotal));
       }
 
       if (miniList) {
@@ -2747,8 +2713,6 @@
         return;
       }
       closeCartDrawer();
-      selectBatch(selectedBatchId);
-      selectPay(selectedPayMethod);
       renderCheckoutMiniList();
       document.getElementById('preOrderModal')?.classList.add('open');
     }
@@ -2761,54 +2725,11 @@
       document.getElementById('mainTrackerModal')?.classList.remove('open');
     }
 
-    function selectBatch(batchId) {
-      selectedBatchId = SmoothieStore.setSelectedBatch(batchId);
-      const map = { 'batch-1': 'batch_1', 'batch-2': 'batch_2', 'batch-3': 'batch_3' };
-      Object.keys(map).forEach(k => {
-        const el = document.getElementById(map[k]);
-        if (el) {
-          const active = k === selectedBatchId;
-          el.classList.toggle('active', active);
-          el.setAttribute('aria-checked', String(active));
-        }
-      });
-    }
-
-    function selectPay(method) {
-      selectedPayMethod = method;
-      ['qris', 'transfer', 'cash'].forEach(m => {
-        const el = document.getElementById(`pay_${m}`);
-        if (el) {
-          const active = m === method;
-          el.classList.toggle('active', active);
-          el.setAttribute('aria-checked', String(active));
-        }
-      });
-
-      const hints = {
-        'qris': '⚡ Scan kode QRIS di bawah via GoPay, BCA, Livin, Dana, atau ShopeePay.',
-        'transfer': '🏦 Salin nomor rekening / e-wallet di bawah & kirim bukti transfer di WhatsApp.',
-        'cash': '💵 Catatan: Pembayaran tunai HANYA berlaku bagi yang bisa datang langsung ke sekolah / transaksi di booth.'
-      };
-
-      const hintEl = document.getElementById('payHintText');
-      if (hintEl) {
-        hintEl.textContent = hints[method] || '';
-        hintEl.style.color = method === 'cash' ? '#92400e' : '#6e6259';
-      }
-
-      const totals = SmoothieStore.calculateTotals(cart);
-      const payBox = document.getElementById('instantPayBox');
-      if (payBox) {
-        payBox.innerHTML = SmoothieStore.renderPaymentCardHtml(method, formatRupiah(totals.finalTotal), false);
-      }
-    }
-
     function submitPreOrder() {
       const name = document.getElementById('custNameInput')?.value?.trim();
       const phone = document.getElementById('custPhoneInput')?.value?.trim() || '-';
       const address = document.getElementById('custAddressInput')?.value?.trim();
-      const notes = document.getElementById('custNotesInput')?.value?.trim() || 'Tanpa catatan khusus';
+      const notes = document.getElementById('custNotesInput')?.value?.trim() || 'Jadwal & catatan dibahas di WhatsApp';
 
       if (!name) {
         alert('Mohon masukkan Nama Lengkap Anda.');
@@ -2817,27 +2738,25 @@
       }
 
       if (!address) {
-        alert('Mohon masukkan Alamat Pengiriman Anda.');
+        alert('Mohon masukkan Alamat / Lokasi Pengiriman Anda.');
         document.getElementById('custAddressInput')?.focus();
         return;
       }
 
       cart = SmoothieStore.getCart();
       const totals = SmoothieStore.calculateTotals(cart);
-      const batchInfo = SmoothieStore.getBatchInfo(selectedBatchId);
+      const paymentLabel = 'Transfer (Detail & konfirmasi via WhatsApp)';
+      const orderCode = SmoothieStore.generateOrderCode ? SmoothieStore.generateOrderCode('ST') : ('#ST-' + Math.floor(1000 + Math.random() * 9000));
 
-      const payNames = {
-        'qris': 'QRIS (GoPay / BCA / Livin / Dana / ShopeePay)',
-        'transfer': 'Transfer Bank / E-Wallet Panitia P8',
-        'cash': 'Tunai (Khusus datang langsung ke sekolah)'
-      };
-
-      const orderCode = '#PO-P8-' + Math.floor(1000 + Math.random() * 9000);
-      const itemsListText = cart.map((it, idx) => `${idx + 1}. ${it.qty || 1}x ${it.title} - ${formatRupiah(it.price)}`).join('%0A');
-      const promoLine = totals.discount > 0 ? `%0APromo%20Combo:%20-${encodeURIComponent(formatRupiah(totals.discount))}%20(${encodeURIComponent(totals.promoBadges.join(', '))})` : '';
+      const itemsListLines = cart.map((it, idx) => {
+        const details = it.desc ? ` (${it.desc})` : '';
+        return `${idx + 1}. ${it.qty || 1}x ${it.title}${details} — ${formatRupiah(it.price)}`;
+      }).join('\n');
+      const promoLine = totals.discount > 0 ? `\nPromo Combo: -${formatRupiah(totals.discount)} (${totals.promoBadges.join(', ')})` : '';
 
       const now = new Date();
-      const timeStr = `${now.getDate()} Nov, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const datePart = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+      const timeStr = `${datePart}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       const webhookPayload = {
         code: orderCode,
@@ -2847,12 +2766,11 @@
         items: cart.map(it => `${it.qty || 1}x ${it.title}`).join(', '),
         qty: totals.totalQty,
         total: totals.finalTotal,
-        payment: payNames[selectedPayMethod] || 'QRIS',
-        pay: payNames[selectedPayMethod] || 'QRIS',
-        batch: batchInfo.short,
+        payment: paymentLabel,
+        pay: paymentLabel,
         address: address,
-        notes: `${notes} [Batch: ${batchInfo.short}]${totals.discount > 0 ? ' [Auto-Combo -' + formatRupiah(totals.discount) + ']' : ''}`,
-        status: 'LUNAS / PAID',
+        notes: `${notes}${totals.discount > 0 ? ' [Auto-Combo -' + formatRupiah(totals.discount) + ']' : ''}`,
+        status: 'MENUNGGU KONFIRMASI',
         stage: 'Antrean'
       };
       SmoothieStore.pushLiveOrder(webhookPayload);
@@ -2867,7 +2785,25 @@
         console.warn('GSheet Auto-Input Warning:', err);
       }
 
-      const waText = `Halo%20Tim%20Smoothie%20Therapy!%0A%0ASaya%20ingin%20melakukan%20Pre-Order:%0A------------------------------------%0AKode%20PO:%20${encodeURIComponent(orderCode)}%0ANama%20Pemesan:%20${encodeURIComponent(name)}%0AAlamat%20Pengiriman:%20${encodeURIComponent(address)}%0ABatch:%20${encodeURIComponent(batchInfo.label)}%0AMetode%20Bayar:%20${encodeURIComponent(payNames[selectedPayMethod])}%0A%0ADaftar%20Pesanan:%0A${itemsListText}${promoLine}%0A%0ACatatan:%20${encodeURIComponent(notes)}%0ATotal%20Bayar:%20${encodeURIComponent(formatRupiah(totals.finalTotal))}%0A------------------------------------%0AMohon%20diproses%20pesanan%20saya.%20Terima%20kasih!`;
+      const plainWaText = [
+        'Halo Tim Smoothie Therapy!',
+        '',
+        'Saya ingin memesan menu Smoothie Therapy:',
+        '------------------------------------',
+        `Kode Pesanan: ${orderCode}`,
+        `Nama Pemesan: ${name}`,
+        `No. WhatsApp: ${phone}`,
+        `Alamat / Lokasi: ${address}`,
+        `Metode Bayar: ${paymentLabel}`,
+        '',
+        'Daftar Pesanan:',
+        itemsListLines + promoLine,
+        '',
+        `Catatan / Jadwal: ${notes}`,
+        `Total Bayar: ${formatRupiah(totals.finalTotal)}`,
+        '------------------------------------',
+        'Mohon info detail transfer dan konfirmasi jadwal pesanan saya ya. Terima kasih!'
+      ].join('\n');
 
       closePreOrderModal();
       cart = SmoothieStore.clearCart();
@@ -2879,18 +2815,16 @@
 
       const cEl = document.getElementById('mainTrackerCode');
       const nEl = document.getElementById('mainTrackerName');
-      const bEl = document.getElementById('mainTrackerBatch');
       const tEl = document.getElementById('mainTrackerTotal');
       const pEl = document.getElementById('mainTrackerPayBox');
       if (cEl) cEl.textContent = orderCode;
       if (nEl) nEl.textContent = name;
-      if (bEl) bEl.textContent = batchInfo.label;
       if (tEl) tEl.textContent = formatRupiah(totals.finalTotal);
-      if (pEl) pEl.innerHTML = SmoothieStore.renderPaymentCardHtml(selectedPayMethod, formatRupiah(totals.finalTotal), false);
+      if (pEl) pEl.innerHTML = SmoothieStore.renderPaymentCardHtml('transfer', formatRupiah(totals.finalTotal));
       document.getElementById('mainTrackerModal')?.classList.add('open');
 
-      notify('Pesanan Anda diteruskan ke WhatsApp Panitia!');
-      window.open(`https://wa.me/628118411410?text=${waText}`, '_blank');
+      notify('Pesanan Anda diteruskan ke WhatsApp Smoothie Therapy!');
+      window.open(`https://wa.me/628118411410?text=${encodeURIComponent(plainWaText)}`, '_blank', 'noopener');
     }
 
     window.addEventListener('storage', (e) => {

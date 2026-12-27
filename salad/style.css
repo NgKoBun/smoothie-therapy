@@ -109,7 +109,7 @@ a:focus-visible,
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 clamp(24px, 4vw, 44px);
   position: relative;
   z-index: 1;
 }
@@ -222,7 +222,34 @@ a:focus-visible,
 .brand-logo-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
+}
+.btn-back-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.btn-back-icon:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+.brand-home-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
 }
 .brand-mark {
   width: 38px;
@@ -234,14 +261,16 @@ a:focus-visible,
   align-items: center;
   justify-content: center;
   color: var(--emerald);
+  flex-shrink: 0;
 }
 .brand-text-name {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
   line-height: 1.1;
+  display: block;
 }
 .brand-text-sub {
   font-size: 0.62rem;
@@ -344,7 +373,8 @@ a:focus-visible,
    HERO SECTION
    ======================================================== */
 .hero-wrap {
-  padding: 58px 0 64px;
+  padding-top: 58px;
+  padding-bottom: 64px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
@@ -746,6 +776,424 @@ a:focus-visible,
   background: var(--emerald-soft);
   border-color: var(--emerald);
   color: var(--emerald);
+}
+
+/* Signature Presets Strip */
+.presets-section-wrap {
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+.presets-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+.presets-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.presets-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.preset-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-luxury);
+  transition: var(--transition);
+}
+.preset-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.preset-card.active {
+  border-color: var(--emerald);
+  background: #f6fbf8;
+}
+.preset-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.preset-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid #c5e6d5;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.preset-price {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.preset-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.preset-summary {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.preset-macro-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-top: auto;
+}
+.preset-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.preset-btn-fill {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: var(--transition);
+}
+.preset-btn-fill:hover {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+.preset-btn-add {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: var(--transition);
+}
+.preset-btn-add:hover {
+  background: var(--emerald);
+}
+
+/* Preview Selected Chips & Allergen Badges */
+.preview-meta-block {
+  margin-top: 12px;
+}
+.preview-meta-label {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.preview-chips-wrap,
+.preview-allergens-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preview-chip {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1.25;
+}
+.allergen-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1.25;
+}
+.allergen-pill.gluten {
+  background: #fef6e4;
+  border: 1px solid #f2d59c;
+  color: #8c5a29;
+}
+.allergen-pill.sesame {
+  background: #fff3eb;
+  border: 1px solid #f3cfb6;
+  color: #9a3412;
+}
+.allergen-pill.dairy {
+  background: #fff0f3;
+  border: 1px solid #f7cdd6;
+  color: #be123c;
+}
+.allergen-pill.safe {
+  background: var(--emerald-soft);
+  border: 1px solid #c5e6d5;
+  color: var(--emerald);
+}
+
+/* ========================================================
+   DEDICATED NILAI NUTRISI & ALERGEN SECTION
+   ======================================================== */
+.nutrition-section {
+  padding: 84px 0;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+.nutrition-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  margin-top: 34px;
+  align-items: start;
+}
+.nutrition-facts-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-luxury);
+}
+.nutrition-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 20px;
+}
+.nutrition-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+.nutrition-card-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.nutrition-serving-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.nutrition-cal-pill {
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.macro-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.macro-tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.macro-tile.highlight {
+  background: var(--emerald-soft);
+  border-color: #c5e6d5;
+}
+.macro-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.macro-value {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.macro-tile.highlight .macro-value {
+  color: var(--emerald);
+}
+.macro-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+.nutrition-footnote {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.nutrition-jump-link {
+  color: var(--emerald);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nutrition-jump-link:hover {
+  text-decoration: underline;
+}
+
+.nutrition-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.portion-info-box,
+.allergen-info-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-luxury);
+}
+.side-box-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.side-box-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--emerald-soft);
+  border: 1px solid #c5e6d5;
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.side-box-icon.warn {
+  background: #fef6e4;
+  border-color: #f2d59c;
+  color: #b45309;
+}
+.side-box-head h4 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.side-box-head span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.portion-bullets {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.portion-bullets strong {
+  color: var(--ink);
+}
+.allergen-badges-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.allergen-detail-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.allergen-detail-item p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.allergen-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.allergen-badge.gluten {
+  background: #fef6e4;
+  border: 1px solid #f2d59c;
+  color: #8c5a29;
+}
+.allergen-badge.sesame {
+  background: #fff3eb;
+  border: 1px solid #f3cfb6;
+  color: #9a3412;
+}
+.allergen-badge.dairy {
+  background: #fff0f3;
+  border: 1px solid #f7cdd6;
+  color: #be123c;
+}
+.allergen-safe-tip {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid #c5e6d5;
+  border-radius: 10px;
+  padding: 9px 12px;
+  line-height: 1.45;
 }
 
 /* ========================================================
@@ -1265,6 +1713,37 @@ a:focus-visible,
   font-size: 0.74rem;
   font-weight: 700;
 }
+/* Concierge Quick-Reply FAQ Chips */
+.concierge-faq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.faq-chip-btn {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 10px;
+  transition: var(--transition);
+  text-align: left;
+}
+.faq-chip-btn:hover {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+/* Mobile Sticky Cart Bar (Hidden on Desktop) */
+.mobile-sticky-cart-bar {
+  display: none;
+}
+
 .concierge-messages-body {
   height: 230px;
   overflow-y: auto;
@@ -1330,6 +1809,8 @@ footer {
   }
   .hero-content p { margin: 0 auto 28px; }
   .hero-badges-strip, .hero-actions { justify-content: center; }
+  .presets-grid { grid-template-columns: 1fr; }
+  .nutrition-layout { grid-template-columns: 1fr; }
   .studio-grid, .studio-workspace-grid {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1340,24 +1821,113 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .container { padding: 0 18px; }
-  .nav-inner { height: 66px; }
-  .brand-text-name { font-size: 1.15rem; }
-  .hero-wrap { padding: 38px 0 42px; }
+  .container { padding: 0 20px; }
+  .nav-inner { height: 64px; }
+  .brand-text-name { font-size: 1.08rem; }
+  .brand-text-sub { font-size: 0.56rem; }
+  .hero-wrap { padding-top: 36px; padding-bottom: 40px; }
   .hero-actions { flex-direction: column; width: 100%; }
   .hero-actions a, .hero-actions button {
     width: 100%;
     justify-content: center;
     min-height: 48px;
   }
+  .macro-cards-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Sticky Bottom Cart Bar on Mobile */
+  .mobile-sticky-cart-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 850;
+    background: var(--ink);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 14px 34px rgba(28, 22, 19, 0.28);
+    transform: translateY(130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .mobile-sticky-cart-bar.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-cart-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .mobile-cart-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mobile-cart-count-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #a7f3d0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .mobile-cart-savings {
+    font-size: 0.64rem;
+    font-weight: 700;
+    background: rgba(27, 107, 75, 0.45);
+    color: #d1fae5;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .mobile-cart-total {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+  .mobile-cart-cta {
+    flex-shrink: 0;
+    background: var(--emerald);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* Lift concierge pill & window above sticky mobile cart bar when active */
+  body.has-mobile-cart-bar .concierge-floating-pill {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+  }
+  body.has-mobile-cart-bar .concierge-window {
+    bottom: calc(138px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+  }
+  body.has-mobile-cart-bar footer {
+    padding-bottom: 130px;
+  }
 }
 
 @media (max-width: 560px) {
   .container { padding: 0 14px; }
   footer { padding-bottom: 84px; }
-  .btn-back-main, .btn-folio-cart {
-    padding: 7px 11px;
-    font-size: 0.74rem;
+  .btn-folio-cart {
+    padding: 7px 12px;
+    font-size: 0.75rem;
   }
   .studio-stage-box { height: 245px; }
   .studio-hud-grid {
@@ -1369,4 +1939,9 @@ footer {
   .checkout-grid-2col { grid-template-columns: 1fr; }
   .sleek-input-field input { font-size: 16px; min-height: 44px; }
   .cart-drawer { max-width: 100vw; }
+  .nutrition-facts-card { padding: 20px 16px; }
+  .nutrition-card-head { flex-direction: column; }
+  .macro-cards-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .concierge-floating-pill { bottom: 16px; right: 14px; padding: 9px 14px; }
+  .concierge-window { right: 12px; left: 12px; width: auto; max-width: none; bottom: 72px; }
 }

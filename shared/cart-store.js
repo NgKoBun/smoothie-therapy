@@ -1,30 +1,10 @@
 /**
- * SMOOTHIE THERAPY — Unified Cart, Auto-Combo Engine, Batch & Payment Store
+ * SMOOTHIE THERAPY — Unified Cart, Auto-Combo Engine & WhatsApp Payment Store
  * Shared across index.html, salad/, and smoothie-bowls/
  */
 (function (global) {
   const CART_KEY = 'st_unified_cart_v1';
-  const BATCH_KEY = 'st_selected_batch_v1';
   const ORDERS_KEY = 'st_live_orders_v1';
-
-  // Centralized Booth Payment Details (edit here to update all pages at once)
-  const PAYMENT_CONFIG = {
-    qrisImageRoot: './assets/qris-payment.png',
-    qrisImageSub: '../assets/qris-payment.png',
-    merchantName: 'Smoothie Therapy P8',
-    ewalletLabel: 'GoPay / DANA / OVO',
-    ewalletNumber: '08118411410',
-    ewalletHolder: 'Panitia P8 Smoothie Therapy',
-    bankName: 'BCA',
-    bankAccount: '08118411410', // Ganti dengan No. Rekening BCA Panitia jika berbeda
-    bankHolder: 'Panitia P8 Smoothie Therapy'
-  };
-
-  const BATCHES = {
-    'batch-1': { id: 'batch-1', short: 'Istirahat 1', label: 'Batch 1 • Istirahat 1 (09:30 – 10:00)', time: '09:30 – 10:00' },
-    'batch-2': { id: 'batch-2', short: 'Istirahat 2', label: 'Batch 2 • Istirahat 2 (12:00 – 12:30)', time: '12:00 – 12:30' },
-    'batch-3': { id: 'batch-3', short: 'Pulang Sekolah', label: 'Batch 3 • Pulang Sekolah (14:30 – 15:30)', time: '14:30 – 15:30' }
-  };
 
   function detectCategory(title) {
     const t = String(title || '').toLowerCase();
@@ -136,7 +116,6 @@
     let discount = 0;
     const promoBadges = [];
 
-    // 1. Trio matches first (-Rp 10.000 each)
     const trios = Math.min(wraps, bowls, mangos);
     if (trios > 0) {
       discount += trios * 10000;
@@ -146,7 +125,6 @@
       promoBadges.push(`${trios}x Auto-Trio (-Rp ${(trios * 10000).toLocaleString('id-ID')})`);
     }
 
-    // 2. Duo Refresh: Wrap + Malibu Mango (-Rp 5.000 each)
     const duoRefresh = Math.min(wraps, mangos);
     if (duoRefresh > 0) {
       discount += duoRefresh * 5000;
@@ -155,7 +133,6 @@
       promoBadges.push(`${duoRefresh}x Auto-Duo Refresh (-Rp ${(duoRefresh * 5000).toLocaleString('id-ID')})`);
     }
 
-    // 3. Duo Superfood: Bowl + Malibu Mango (-Rp 5.000 each)
     const duoSuperfood = Math.min(bowls, mangos);
     if (duoSuperfood > 0) {
       discount += duoSuperfood * 5000;
@@ -166,7 +143,6 @@
 
     const finalTotal = Math.max(0, subtotal - discount);
 
-    // Upsell hint when customer has wrap/bowl without mango (or mango without food)
     let upsellHint = '';
     if (discount === 0 && totalQty > 0) {
       if ((wraps > 0 || bowls > 0) && mangos === 0) {
@@ -186,26 +162,6 @@
     };
   }
 
-  function getSelectedBatch() {
-    try {
-      const saved = localStorage.getItem(BATCH_KEY);
-      if (saved && BATCHES[saved]) return saved;
-    } catch (e) {}
-    return 'batch-1';
-  }
-
-  function setSelectedBatch(batchId) {
-    const valid = BATCHES[batchId] ? batchId : 'batch-1';
-    try {
-      localStorage.setItem(BATCH_KEY, valid);
-    } catch (e) {}
-    return valid;
-  }
-
-  function getBatchInfo(batchId) {
-    return BATCHES[batchId] || BATCHES['batch-1'];
-  }
-
   function pushLiveOrder(orderRecord) {
     try {
       const raw = localStorage.getItem(ORDERS_KEY);
@@ -218,75 +174,31 @@
     }
   }
 
-  function renderPaymentCardHtml(method, amountFormatted, isSubpage) {
-    const qrisSrc = isSubpage ? PAYMENT_CONFIG.qrisImageSub : PAYMENT_CONFIG.qrisImageRoot;
-    if (method === 'qris') {
-      return `
-        <div class="instant-pay-card">
-          <div class="instant-pay-qris-wrap">
-            <img src="${qrisSrc}" alt="QRIS Smoothie Therapy" class="instant-qris-img"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="instant-qris-fallback" style="display:none;">
-              <span style="font-size:1.4rem;">📱</span>
-              <strong>QRIS ${PAYMENT_CONFIG.merchantName}</strong>
-              <span style="font-size:0.68rem; color:#94a3b8;">Scan QR di Booth atau E-Wallet di bawah</span>
-            </div>
-          </div>
-          <div class="instant-pay-details">
-            <div class="instant-pay-title">Scan QRIS / Transfer E-Wallet</div>
-            <div class="instant-pay-sub">${PAYMENT_CONFIG.ewalletLabel} • a.n. ${PAYMENT_CONFIG.ewalletHolder}</div>
-            <div class="instant-copy-row">
-              <code class="instant-acct-num">${PAYMENT_CONFIG.ewalletNumber}</code>
-              <button type="button" class="btn-copy-acct" onclick="SmoothieStore.copyText('${PAYMENT_CONFIG.ewalletNumber}', this)">📋 Salin</button>
-            </div>
-            <div class="instant-pay-amount">Nominal: <strong>${amountFormatted}</strong></div>
-          </div>
-        </div>
-      `;
+  function generateOrderCode(prefix) {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const timePart = Date.now().toString(36).toUpperCase().slice(-2);
+    let randPart = '';
+    for (let i = 0; i < 2; i++) {
+      randPart += alphabet[Math.floor(Math.random() * alphabet.length)];
     }
-    if (method === 'transfer') {
-      return `
-        <div class="instant-pay-card">
-          <div class="instant-pay-details" style="width:100%;">
-            <div class="instant-pay-title">🏦 Transfer ${PAYMENT_CONFIG.bankName} / E-Wallet</div>
-            <div class="instant-pay-sub">a.n. ${PAYMENT_CONFIG.bankHolder}</div>
-            <div class="instant-copy-row">
-              <code class="instant-acct-num">${PAYMENT_CONFIG.bankAccount}</code>
-              <button type="button" class="btn-copy-acct" onclick="SmoothieStore.copyText('${PAYMENT_CONFIG.bankAccount}', this)">📋 Salin No. Rek</button>
-            </div>
-            <div class="instant-pay-amount">Transfer tepat: <strong>${amountFormatted}</strong> • Kirim bukti via WhatsApp</div>
-          </div>
-        </div>
-      `;
-    }
-    return '';
+    return `#${prefix || 'ST'}-${timePart}${randPart}`;
   }
 
-  function copyText(text, btnEl) {
-    const finish = () => {
-      if (btnEl) {
-        const orig = btnEl.textContent;
-        btnEl.textContent = '✅ Tersalin!';
-        setTimeout(() => { btnEl.textContent = orig; }, 1800);
-      }
-      if (typeof global.notify === 'function') global.notify('Nomor berhasil disalin!');
-      else if (typeof global.notifyGuest === 'function') global.notifyGuest('Nomor berhasil disalin!');
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(finish).catch(() => {
-        prompt('Salin nomor ini:', text);
-      });
-    } else {
-      prompt('Salin nomor ini:', text);
-    }
+  function renderPaymentCardHtml(_method, amountFormatted) {
+    return `
+      <div class="instant-pay-card">
+        <div class="instant-pay-details" style="width:100%;">
+          <div class="instant-pay-title">🏦 Pembayaran Transfer via WhatsApp</div>
+          <div class="instant-pay-sub">Detail transfer serta jadwal pengiriman atau pengambilan akan dikonfirmasi langsung oleh tim Smoothie Therapy di WhatsApp.</div>
+          <div class="instant-pay-amount">Total Pesanan: <strong>${amountFormatted}</strong></div>
+        </div>
+      </div>
+    `;
   }
 
   global.SmoothieStore = {
     CART_KEY,
-    BATCH_KEY,
     ORDERS_KEY,
-    PAYMENT_CONFIG,
-    BATCHES,
     detectCategory,
     getCart,
     saveCart,
@@ -295,11 +207,8 @@
     removeItem,
     clearCart,
     calculateTotals,
-    getSelectedBatch,
-    setSelectedBatch,
-    getBatchInfo,
     pushLiveOrder,
-    renderPaymentCardHtml,
-    copyText
+    generateOrderCode,
+    renderPaymentCardHtml
   };
 })(window);

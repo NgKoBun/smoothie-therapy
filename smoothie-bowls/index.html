@@ -82,8 +82,8 @@
             <span class="stat-label">Buah Asli Beku</span>
           </div>
           <div class="hero-stat-badge">
-            <span class="stat-num">Fresh PO</span>
-            <span class="stat-label">Batch System</span>
+            <span class="stat-num">Fleksibel</span>
+            <span class="stat-label">Atur Jadwal via WA</span>
           </div>
         </div>
 
@@ -104,7 +104,7 @@
           <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80" alt="Superfood Strawberry Smoothie Bowl" class="hero-wrap-photo" loading="eager" decoding="async">
           <div class="hero-floating-pill">
             <div class="live-pulse-dot" style="background: var(--ruby);"></div>
-            <span>Pre-Order Batch 1 & 2 Dibuka</span>
+            <span>Dibuat Segar • Atur Jadwal via WhatsApp</span>
           </div>
         </div>
       </div>
@@ -225,7 +225,7 @@
           <i data-lucide="snowflake" style="width: 13px; height: 13px;"></i>
           <span>Jaminan Kesegaran</span>
         </div>
-        <h2 class="section-title">Komitmen <em>Kualitas Bahan P8</em></h2>
+        <h2 class="section-title">Komitmen <em>Kualitas Bahan</em></h2>
         <p class="section-subtext">Bagaimana kami memastikan smoothie bowl dan minuman tropis Anda tetap dingin, segar, dan bertekstur kental saat diterima.</p>
       </div>
 
@@ -242,16 +242,16 @@
           <div class="coldchain-icon-wrap" style="color: var(--ruby); background: var(--ruby-soft); border-color: #f7cdd6;">
             <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
           </div>
-          <h3>Sistem Batch Pre-Order</h3>
-          <p>Diproduksi tepat sebelum jam istirahat atau jam pulang sekolah sesuai jumlah pesanan (PO) untuk meminimalisir risiko bahan terbuang dan menjaga kesegaran maksimal.</p>
+          <h3>Dibuat Segar Sesuai Jadwalmu</h3>
+          <p>Diproduksi segar sesuai waktu pengiriman atau pengambilan yang kamu sepakati di WhatsApp untuk menjaga rasa, tekstur, dan kesegaran maksimal.</p>
         </div>
 
         <div class="coldchain-card">
           <div class="coldchain-icon-wrap" style="color: var(--banana); background: #fef6e4; border-color: #f5dcb0;">
             <i data-lucide="package-check" style="width: 24px; height: 24px;"></i>
           </div>
-          <h3>Kemasan Higienis & Praktis</h3>
-          <p>Paper bowl tebal untuk smoothie bowl dan botol higienis untuk Malibu Mango, memudahkan Anda menikmati menu sehat saat belajar di kelas maupun santai di sekolah.</p>
+          <h3>Kemasan Higienis &amp; Praktis</h3>
+          <p>Paper bowl tebal untuk smoothie bowl dan botol higienis untuk Malibu Mango, memudahkan Anda menikmati menu sehat saat bekerja, olahraga, maupun bersantai.</p>
         </div>
       </div>
     </div>
@@ -322,54 +322,21 @@
         </div>
       </div>
 
-      <!-- Optional Catatan -->
+      <!-- Optional Catatan & Preferred Time -->
       <div class="sleek-input-field">
-        <label for="orderNotesInput">Catatan (Opsional)</label>
-        <input type="text" id="orderNotesInput" placeholder="Misal: ekstra sendok, madu agak banyak">
+        <label for="orderNotesInput">Catatan &amp; Jadwal yang Diinginkan (Opsional)</label>
+        <input type="text" id="orderNotesInput" placeholder="Misal: kirim jam 14:00, ekstra sendok, atau atur via WA">
       </div>
 
-      <!-- Pickup Batch / Time Slot Picker -->
+      <!-- Payment Info (Transfer Only via WhatsApp) -->
       <div class="sleek-control-group">
-        <label id="batchGroupLabel">Batch Pengambilan</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="batchGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="batch_1" onclick="setPickupBatch('batch-1')">
-            <span class="seg-title">☀️ Istirahat 1</span>
-            <span class="seg-time">09:30 – 10:00</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_2" onclick="setPickupBatch('batch-2')">
-            <span class="seg-title">🌤️ Istirahat 2</span>
-            <span class="seg-time">12:00 – 12:30</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="batch_3" onclick="setPickupBatch('batch-3')">
-            <span class="seg-title">🎒 Pulang</span>
-            <span class="seg-time">14:30 – 15:30</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Segmented Payment Selector -->
-      <div class="sleek-control-group">
-        <label id="payMethodGroupLabel">Metode Pembayaran</label>
-        <div class="sleek-segmented-row" role="radiogroup" aria-labelledby="payMethodGroupLabel">
-          <button type="button" role="radio" aria-checked="true" class="sleek-segment-item active" id="pay_qris" onclick="setPaymentMethod('qris')">
-            <span class="seg-title">⚡ QRIS</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_transfer" onclick="setPaymentMethod('transfer')">
-            <span class="seg-title">🏦 Transfer</span>
-          </button>
-          <button type="button" role="radio" aria-checked="false" class="sleek-segment-item" id="pay_cash" onclick="setPaymentMethod('cash')">
-            <span class="seg-title">💵 Tunai (Sekolah)</span>
-          </button>
-        </div>
-        <div class="sleek-pay-hint" id="payHintText">
-          ⚡ Scan QRIS via GoPay, BCA, Livin, Dana, atau ShopeePay.
-        </div>
+        <label>Metode Pembayaran</label>
         <div id="instantPayBox"></div>
       </div>
 
       <!-- Sleek Action Button -->
       <button class="btn-sleek-checkout btn-ruby-checkout" id="btnSubmitOrder" onclick="executeOrderPayment()">
-        <span>Kirim Pre-Order ke WhatsApp</span>
+        <span>Pesan &amp; Atur Jadwal di WhatsApp</span>
         <strong id="btnPriceTag">Rp 22.000</strong>
       </button>
     </div>
@@ -383,27 +350,27 @@
       <button class="modal-close-x" onclick="closeTrackerModal()" aria-label="Tutup">✕</button>
       <div class="section-tag ruby" style="margin-bottom: 8px;">
         <i data-lucide="check-circle" style="width: 12px; height: 12px;" aria-hidden="true"></i>
-        <span>Pre-Order Terkirim!</span>
+        <span>Pesanan Terkirim!</span>
       </div>
       <h3 id="trackerModalTitle" style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--ink); margin-bottom: 4px;">Tiket Pesanan Smoothie</h3>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi langsung ke panitia P8.</p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi transfer dan jadwal bersama tim Smoothie Therapy.</p>
 
       <div style="background: var(--bg-secondary); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 18px;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Kode Pesanan:</span>
-          <strong style="color: var(--ruby);" id="trackerOrderCode">#BOWL-P8-1001</strong>
+          <strong style="color: var(--ruby);" id="trackerOrderCode">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Nama Pemesan:</span>
           <strong style="color: var(--ink);" id="trackerStudentText">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Alamat Pengiriman:</span>
+          <span style="color: var(--text-muted);">Alamat / Lokasi:</span>
           <strong style="color: var(--ink);" id="trackerAddressText">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-          <span style="color: var(--text-muted);">Batch Pengambilan:</span>
-          <strong style="color: var(--emerald);" id="trackerBatchText">-</strong>
+          <span style="color: var(--text-muted);">Pembayaran:</span>
+          <strong style="color: var(--emerald);">Transfer (via WhatsApp)</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
           <span style="color: var(--text-muted);">Total Bayar:</span>
@@ -414,7 +381,7 @@
       <div id="trackerPayBox" style="margin-bottom: 14px;"></div>
 
       <button class="btn-ruby" style="width: 100%; justify-content: center;" onclick="closeTrackerModal()">
-        <span>Selesai & Kembali ke Atelier</span>
+        <span>Selesai &amp; Kembali ke Studio</span>
       </button>
     </div>
   </div>
@@ -422,16 +389,16 @@
   <!-- ========================================================
        CONCIERGE CHATBOX (WHATSAPP & FAQ)
        ======================================================== -->
-  <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Panitia P8" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Panitia P8">
+  <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Smoothie Therapy" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Smoothie Therapy">
     <div class="concierge-live-dot" aria-hidden="true"></div>
-    <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Panitia P8</span>
+    <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Admin</span>
   </div>
 
   <div class="concierge-window" id="conciergeWindow">
     <div class="concierge-header">
       <div>
-        <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Concierge</h4>
-        <span style="font-size: 0.68rem; color: var(--ruby); font-weight: 600;">● Tim Panitia P8 Siaga</span>
+        <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Care</h4>
+        <span style="font-size: 0.68rem; color: var(--ruby); font-weight: 600;">● Siap Membantu Pesananmu</span>
       </div>
       <button onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
     </div>
@@ -439,17 +406,17 @@
     <!-- Direct Social Connections -->
     <div class="concierge-quick-links">
       <a href="https://wa.me/628118411410?text=Halo%20Tim%20Smoothie%20Therapy%2C%20saya%20ingin%20bertanya%20tentang%20Smoothie%20Bowl%20atau%20Malibu%20Mango" target="_blank" rel="noopener" class="link-whatsapp">
-        <span>💬 WhatsApp Panitia</span>
+        <span>💬 Chat WhatsApp</span>
       </a>
       <a href="https://instagram.com" target="_blank" rel="noopener" class="link-instagram">
-        <span>📸 Instagram @smoothietherapy</span>
+        <span>📸 Instagram</span>
       </a>
     </div>
 
     <!-- Messages Body -->
     <div class="concierge-messages-body" id="conciergeMessagesBody">
       <div class="chat-msg bot">
-        Halo! Ada yang bisa kami bantu seputar Strawberry Smoothie Bowl, Malibu Mango, atau pembayaran QRIS?
+        Halo! Ada yang bisa kami bantu seputar Strawberry Smoothie Bowl, Malibu Mango, atau atur jadwal pengiriman?
       </div>
     </div>
 
@@ -464,7 +431,7 @@
        FOOTER
        ======================================================== -->
   <footer>
-    <div class="container" style="text-align: center; padding: 40px 0;">
+    <div class="container" style="text-align: center; padding-top: 40px; padding-bottom: 40px;">
       <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Artisanal Superfood Bowls & Drinks.</p>
       
       <div style="margin-top: 14px; display: flex; justify-content: center; gap: 20px; font-size: 0.82rem; font-weight: 600;">
