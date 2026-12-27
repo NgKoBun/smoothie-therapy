@@ -15,15 +15,61 @@
   color: #14532d;
   font-size: 0.82rem;
 }
-.combo-upsell-hint {
+.combo-upsell-hint,
+.combo-upsell-card {
   background: #faf7f2;
   border: 1px dashed #d6c8b8;
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 12px;
+  padding: 10px 12px;
   margin-bottom: 12px;
   font-size: 0.74rem;
   color: #5c5047;
   line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.combo-upsell-text {
+  font-weight: 600;
+  color: #3d332d;
+}
+.combo-upsell-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.combo-upsell-actions.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.btn-upsell-add {
+  width: 100%;
+  background: #1c1613;
+  color: #ffffff;
+  border: 1px solid #1c1613;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.btn-upsell-add:hover {
+  background: #1b6b4b;
+  border-color: #1b6b4b;
+  transform: translateY(-1px);
+}
+.btn-upsell-add.secondary {
+  background: #ffffff;
+  color: #1c1613;
+  border-color: #d6c8b8;
+}
+.btn-upsell-add.secondary:hover {
+  background: #fff0f3;
+  border-color: #d9385a;
+  color: #d9385a;
 }
 
 .instant-pay-card {

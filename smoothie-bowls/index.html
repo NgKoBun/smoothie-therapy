@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Smoothie Therapy — Smoothie Bowl & Malibu Mango Atelier</title>
-  <meta name="description" content="Artisanal Superfood Smoothie Bowls & Malibu Mango Tropical Smoothie. 100% buah asli beku, yoghurt, susu segar (fresh milk), santan kelapa, dan madu murni alami.">
+  <title>Smoothie Therapy — Smoothie Bowl &amp; Malibu Mango Studio</title>
+  <meta name="description" content="Smoothie Bowl &amp; Malibu Mango dari 100% buah asli beku, Greek yogurt, susu segar, santan kelapa, dan madu murni alami.">
 
   <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Dedicated Stylesheet -->
+  <!-- Dedicated Stylesheets -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/checkout-extras.css">
   <link rel="stylesheet" href="../shared/motion.css">
@@ -27,32 +27,34 @@
   <header class="nav-header">
     <div class="container nav-inner">
       <div class="brand-logo-wrap">
-        <div class="brand-mark">
-          <i data-lucide="sparkles" style="width: 18px; height: 18px; color: var(--ruby);"></i>
-        </div>
-        <div>
-          <a href="../index.html" class="brand-text-name">SMOOTHIE THERAPY</a>
-          <span class="brand-text-sub">Bowl & Malibu Mango Atelier</span>
-        </div>
+        <a href="../index.html" class="btn-back-icon" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+        </a>
+        <a href="../index.html" class="brand-home-link">
+          <div class="brand-mark">
+            <i data-lucide="sparkles" style="width: 18px; height: 18px; color: var(--ruby);" aria-hidden="true"></i>
+          </div>
+          <div>
+            <span class="brand-text-name">SMOOTHIE THERAPY</span>
+            <span class="brand-text-sub">Smoothie Bowl &amp; Malibu</span>
+          </div>
+        </a>
       </div>
 
-      <nav class="nav-links">
-        <a href="#studio" class="nav-link">Studio Racik</a>
+      <nav class="nav-links" aria-label="Navigasi Halaman">
+        <a href="#studio" class="nav-link">Smoothie Studio</a>
+        <a href="#nutrisi" class="nav-link">Nilai Nutrisi</a>
         <a href="#coldchain" class="nav-link">Kualitas Bahan</a>
         <a href="../salad/index.html" class="nav-portal-pill">
-          <span>Salad Wrap Studio</span>
+          <span>Wrap Studio</span>
           <span class="st-arrow-glide">→</span>
         </a>
       </nav>
 
       <div class="nav-actions">
-        <a href="../index.html" class="btn-back-main" title="Kembali ke Menu Utama">
-          <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
-          <span>Menu Utama</span>
-        </a>
-        <button class="btn-folio-cart" onclick="openCartDrawer()" title="Lihat Keranjang Pesanan" aria-label="Lihat Keranjang Pesanan">
+        <button type="button" class="btn-folio-cart" onclick="openCartDrawer()" title="Lihat Keranjang Pesanan" aria-label="Lihat Keranjang Pesanan">
           <i data-lucide="shopping-bag" style="width: 16px; height: 16px;" aria-hidden="true"></i>
-          <span>Keranjang PO</span>
+          <span>Keranjang</span>
           <span class="cart-badge" id="cartBadgeCount">0</span>
         </button>
       </div>
@@ -66,20 +68,20 @@
     <div class="container hero-wrap">
       <div class="hero-content">
         <div class="section-tag ruby">
-          <i data-lucide="award" style="width: 13px; height: 13px;"></i>
-          <span>Artisanal Superfood Bowls</span>
+          <i data-lucide="award" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>100% Buah Beku Asli</span>
         </div>
-        <h1>Artisanal <em>Smoothie Bowls &amp; Malibu Mango</em></h1>
-        <p>100% buah beku asli dipadukan Greek yogurt, susu segar, santan kelapa, dan madu murni—tanpa pemanis buatan berlebih.</p>
+        <h1>Smoothie Bowl &amp; <em>Malibu Mango Segar</em></h1>
+        <p>100% buah beku asli dipadukan Greek yogurt, susu segar, santan kelapa, dan madu murni—kental, menyegarkan, dan tanpa pemanis buatan berlebih.</p>
 
         <div class="hero-badges-strip">
           <div class="hero-stat-badge">
-            <span class="stat-num">Rp 15k–25k</span>
+            <span class="stat-num">Rp 18k–27k</span>
             <span class="stat-label">Harga Bersahabat</span>
           </div>
           <div class="hero-stat-badge">
             <span class="stat-num">100%</span>
-            <span class="stat-label">Buah Asli Beku</span>
+            <span class="stat-label">Buah Beku Asli</span>
           </div>
           <div class="hero-stat-badge">
             <span class="stat-num">Fleksibel</span>
@@ -89,12 +91,12 @@
 
         <div class="hero-actions" style="margin-top: 24px;">
           <a href="#studio" class="btn-ruby">
-            <i data-lucide="sliders" style="width: 16px; height: 16px;"></i>
-            <span>Buka Studio Racik</span>
+            <i data-lucide="sliders" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+            <span>Rakit Smoothie Sendiri</span>
           </a>
-          <a href="#coldchain" class="btn-ghost">
-            <span>Kualitas Bahan</span>
-            <i data-lucide="arrow-down" style="width: 15px; height: 15px;"></i>
+          <a href="#nutrisi" class="btn-ghost">
+            <span>Nilai Nutrisi</span>
+            <i data-lucide="arrow-down" style="width: 15px; height: 15px;" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -103,7 +105,7 @@
         <div class="hero-image-wrap">
           <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80" alt="Superfood Strawberry Smoothie Bowl" class="hero-wrap-photo" loading="eager" decoding="async">
           <div class="hero-floating-pill">
-            <div class="live-pulse-dot" style="background: var(--ruby);"></div>
+            <div class="live-pulse-dot" style="background: var(--ruby);" aria-hidden="true"></div>
             <span>Dibuat Segar • Atur Jadwal via WhatsApp</span>
           </div>
         </div>
@@ -118,55 +120,76 @@
     <div class="container">
       <div class="section-header-block">
         <div class="section-tag ruby">
-          <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
-          <span>Interactive Studio</span>
+          <i data-lucide="sparkles" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Rakit Sesuai Selera</span>
         </div>
         <h2 class="section-title">The Smoothie <em>Studio</em></h2>
-        <p class="section-subtext">Pilih basis favoritmu, lalu sesuaikan booster dan topping sesuai selera.</p>
+        <p class="section-subtext">Pilih paket favorit sekali klik atau kustomisasi basis smoothie, booster nutrisi, dan topping segar sesuai seleramu.</p>
+      </div>
+
+      <!-- 3 One-Click Signature Presets -->
+      <div class="presets-section-wrap">
+        <div class="presets-bar-header">
+          <span class="presets-kicker">⭐ Paket Favorit • Sekali Klik</span>
+          <span class="presets-sub">Terapkan ke builder untuk ubah isian, atau langsung masukkan ke keranjang.</span>
+        </div>
+        <div class="presets-grid" id="signaturePresetsGrid"></div>
       </div>
 
       <div class="studio-workspace-grid">
-        <!-- Live Graphic Visualizer -->
+        <!-- Live Graphic Visualizer & Preview -->
         <div class="studio-visualizer-card">
           <div class="visualizer-header">
             <h3 id="visualizerTitle" class="visualizer-title">Strawberry Bowl</h3>
-            <span class="visualizer-chip" id="visualizerChip">Preview</span>
+            <span class="visualizer-chip" id="visualizerChip">Live Preview</span>
           </div>
 
           <div class="studio-stage-box" id="bowlStageSvgContainer">
-            <!-- Dynamic SVG injected via app.js -->
+            <!-- Dynamic SVG / 3D Canvas injected via app.js & malibu-3d.js -->
+          </div>
+
+          <!-- Dynamic Selected Ingredient Chips -->
+          <div class="preview-meta-block">
+            <span class="preview-meta-label">Komposisi Pilihanmu</span>
+            <div class="preview-chips-wrap" id="selectedChipsRow"></div>
+          </div>
+
+          <!-- Dynamic Active Allergen Warnings -->
+          <div class="preview-meta-block">
+            <span class="preview-meta-label">Info Alergen Aktif</span>
+            <div class="preview-allergens-wrap" id="activeAllergensRow"></div>
           </div>
 
           <!-- Realtime Nutrition & Pricing HUD -->
           <div class="studio-hud-grid">
             <div class="hud-item">
               <span class="hud-label">Kalori</span>
-              <span class="hud-val" id="hudCals">320 kcal</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill" id="hudCalsBar" style="width: 70%;"></div></div>
+              <span class="hud-val" id="hudCals">283 kcal</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill" id="hudCalsBar" style="width: 63%;"></div></div>
             </div>
             <div class="hud-item">
               <span class="hud-label">Protein</span>
-              <span class="hud-val" id="hudProtein">12g</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill protein-fill ruby-protein" id="hudProteinBar" style="width: 48%;"></div></div>
+              <span class="hud-val" id="hudProtein">12.2g</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill protein-fill ruby-protein" id="hudProteinBar" style="width: 49%;"></div></div>
             </div>
             <div class="hud-item">
               <span class="hud-label">Serat</span>
-              <span class="hud-val" id="hudFiber">9g</span>
-              <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 64%;"></div></div>
+              <span class="hud-val" id="hudFiber">6.9g</span>
+              <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 50%;"></div></div>
             </div>
             <div class="hud-item highlighted">
               <span class="hud-label">Total</span>
-              <span class="hud-val" id="hudPrice">Rp 22.000</span>
+              <span class="hud-val" id="hudPrice">Rp 26.000</span>
             </div>
           </div>
 
           <div class="quick-pick-row">
-            <button class="quick-pick-btn ruby" onclick="surpriseMeBowl()">🎲 Surprise Me</button>
-            <button class="quick-pick-btn ruby" onclick="healthiestBowl()">💪 Healthiest</button>
+            <button type="button" class="quick-pick-btn ruby" onclick="surpriseMeBowl()">🎲 Acak Menu</button>
+            <button type="button" class="quick-pick-btn ruby" onclick="healthiestBowl()">💪 Segar &amp; Ringan</button>
           </div>
 
-          <button class="btn-ruby" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomBowlToBag()">
-            <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
+          <button type="button" class="btn-ruby" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomBowlToBag()">
+            <i data-lucide="plus-circle" style="width: 16px; height: 16px;" aria-hidden="true"></i>
             <span>Tambah ke Keranjang</span>
           </button>
         </div>
@@ -197,7 +220,7 @@
             <div class="boosters-grid" id="boostersContainer" role="group" aria-label="Booster Nutrisi Tambahan"></div>
           </div>
 
-          <!-- Step 3: Topping Granola & Potongan Buah Resmi -->
+          <!-- Step 3: Topping Granola & Potongan Buah -->
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
@@ -213,7 +236,117 @@
     </div>
   </section>
 
+  <!-- ========================================================
+       NILAI NUTRISI & INFO ALERGEN SECTION
+       ======================================================== -->
+  <section class="nutrition-section" id="nutrisi">
+    <div class="container">
+      <div class="section-header-block">
+        <div class="section-tag ruby">
+          <i data-lucide="activity" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+          <span>Transparansi Gizi</span>
+        </div>
+        <h2 class="section-title">Nilai Nutrisi &amp; <em>Info Alergen</em></h2>
+        <p class="section-subtext">Perkiraan nilai gizi mengacu pada standar USDA FoodData Central untuk racikan dasar Strawberry Superfood Bowl dan Malibu Mango Tropical.</p>
+      </div>
 
+      <div class="nutrition-layout">
+        <!-- Left: Nutrition Facts Summary -->
+        <div class="nutrition-facts-card">
+          <div class="nutrition-card-head">
+            <div>
+              <span class="nutrition-kicker">Informasi Nilai Gizi</span>
+              <h3>Strawberry Bowl &amp; Malibu Mango</h3>
+              <p class="nutrition-serving-note"><strong>Strawberry Bowl Base (±310g):</strong> 120g stroberi beku, 80g pisang beku, 60g Greek yogurt, 50ml susu segar. • <strong>Malibu Mango (350ml):</strong> mangga, nanas, pisang, santan kelapa &amp; madu murni.</p>
+            </div>
+            <span class="nutrition-cal-pill">175 – 231 kcal</span>
+          </div>
+
+          <div class="macro-cards-grid">
+            <div class="macro-tile">
+              <span class="macro-label">Kalori Base</span>
+              <strong class="macro-value">175 kcal</strong>
+              <span class="macro-sub">Strawberry Bowl (Malibu: 231 kcal)</span>
+            </div>
+            <div class="macro-tile highlight">
+              <span class="macro-label">Protein</span>
+              <strong class="macro-value">9,3 g</strong>
+              <span class="macro-sub">Hingga 15+ g dgn Fresh Milk &amp; Granola</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Karbohidrat</span>
+              <strong class="macro-value">27,0 g</strong>
+              <span class="macro-sub">Gula alami dari 100% buah asli</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Lemak Total</span>
+              <strong class="macro-value">2,4 g</strong>
+              <span class="macro-sub">Rendah lemak (Malibu: 5,5 g santan)</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-label">Serat Pangan</span>
+              <strong class="macro-value">4,5 g</strong>
+              <span class="macro-sub">Hingga 7+ g dengan Granola &amp; Buah</span>
+            </div>
+          </div>
+
+          <div class="nutrition-footnote">
+            <span>💡 Nilai nutrisi di builder di atas otomatis menyesuaikan setiap kali kamu ganti basis, tambah Fresh Milk / Madu, atau pilih topping Granola &amp; buah segar.</span>
+            <a href="#studio" class="nutrition-jump-link">Sesuaikan di Builder ↑</a>
+          </div>
+        </div>
+
+        <!-- Right: Serving Info & Allergens -->
+        <div class="nutrition-side-stack">
+          <div class="portion-info-box">
+            <div class="side-box-head">
+              <div class="side-box-icon">
+                <i data-lucide="snowflake" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4>Info Porsi &amp; Penyimpanan</h4>
+                <span>Dibuat dingin &amp; segar sesuai pesanan</span>
+              </div>
+            </div>
+            <ul class="portion-bullets">
+              <li><strong>Smoothie Bowl (±310g+)</strong> disajikan dalam paper bowl tebal agar tekstur tetap kental seperti gelato.</li>
+              <li><strong>Malibu Mango (350ml)</strong> dikemas botol higienis siap minum, praktis dibawa ke kantor atau gym.</li>
+              <li><strong>Daya tahan:</strong> paling nikmat segera setelah sampai (2–3 jam suhu ruang), atau simpan di kulkas/chiller hingga 12 jam.</li>
+            </ul>
+          </div>
+
+          <div class="allergen-info-box">
+            <div class="side-box-head">
+              <div class="side-box-icon warn">
+                <i data-lucide="alert-triangle" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4>Informasi Alergen</h4>
+                <span>Periksa kandungan bahan sebelum memesan</span>
+              </div>
+            </div>
+
+            <div class="allergen-badges-grid">
+              <div class="allergen-detail-item">
+                <span class="allergen-badge dairy">🥛 Susu &amp; Yogurt (Dairy)</span>
+                <p>Terdapat pada basis Strawberry Bowl (Greek yogurt &amp; susu segar) dan booster Fresh Milk.</p>
+              </div>
+              <div class="allergen-detail-item">
+                <span class="allergen-badge coconut">🥥 Kelapa (Santan)</span>
+                <p>Terdapat pada basis Malibu Mango Tropical Smoothie.</p>
+              </div>
+              <div class="allergen-detail-item">
+                <span class="allergen-badge gluten">🌾 Oat / Gluten &amp; Madu</span>
+                <p>Granola mengandung gandum/oat panggang dengan madu; madu murni juga digunakan pada Malibu Mango &amp; booster Madu.</p>
+              </div>
+            </div>
+
+            <p class="allergen-safe-tip">Ingin bebas susu (dairy-free)? Pilih basis <strong>Malibu Mango Tropical</strong> tanpa booster Fresh Milk, atau tulis preferensimu di catatan WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ========================================================
        FRESHNESS COMMITMENT STRIP
@@ -222,7 +355,7 @@
     <div class="container">
       <div class="section-header-block" style="text-align: center; max-width: 680px; margin: 0 auto;">
         <div class="section-tag ruby">
-          <i data-lucide="snowflake" style="width: 13px; height: 13px;"></i>
+          <i data-lucide="snowflake" style="width: 13px; height: 13px;" aria-hidden="true"></i>
           <span>Jaminan Kesegaran</span>
         </div>
         <h2 class="section-title">Komitmen <em>Kualitas Bahan</em></h2>
@@ -232,7 +365,7 @@
       <div class="coldchain-grid">
         <div class="coldchain-card">
           <div class="coldchain-icon-wrap">
-            <i data-lucide="snowflake" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="snowflake" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
           <h3>100% Buah Beku Asli</h3>
           <p>Menggunakan stroberi, pisang, nanas, dan mangga beku berkualitas yang diblender tanpa tambahan air berlebih sehingga menghasilkan tekstur kental seperti gelato.</p>
@@ -240,7 +373,7 @@
 
         <div class="coldchain-card">
           <div class="coldchain-icon-wrap" style="color: var(--ruby); background: var(--ruby-soft); border-color: #f7cdd6;">
-            <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="clock" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
           <h3>Dibuat Segar Sesuai Jadwalmu</h3>
           <p>Diproduksi segar sesuai waktu pengiriman atau pengambilan yang kamu sepakati di WhatsApp untuk menjaga rasa, tekstur, dan kesegaran maksimal.</p>
@@ -248,7 +381,7 @@
 
         <div class="coldchain-card">
           <div class="coldchain-icon-wrap" style="color: var(--banana); background: #fef6e4; border-color: #f5dcb0;">
-            <i data-lucide="package-check" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="package-check" style="width: 24px; height: 24px;" aria-hidden="true"></i>
           </div>
           <h3>Kemasan Higienis &amp; Praktis</h3>
           <p>Paper bowl tebal untuk smoothie bowl dan botol higienis untuk Malibu Mango, memudahkan Anda menikmati menu sehat saat bekerja, olahraga, maupun bersantai.</p>
@@ -258,16 +391,33 @@
   </section>
 
   <!-- ========================================================
-       CART FOLIO DRAWER
+       MOBILE STICKY CART BAR (VISIBLE WHEN CART >= 1 ITEM)
+       ======================================================== -->
+  <div class="mobile-sticky-cart-bar" id="mobileStickyCartBar" aria-live="polite">
+    <div class="mobile-cart-summary">
+      <div class="mobile-cart-top">
+        <span class="mobile-cart-count-pill" id="mobileCartCount">0 Porsi</span>
+        <span class="mobile-cart-savings" id="mobileCartSavings" style="display: none;"></span>
+      </div>
+      <strong class="mobile-cart-total" id="mobileCartTotal">Rp 0</strong>
+    </div>
+    <button type="button" class="mobile-cart-cta" onclick="openCartDrawer()">
+      <span>Lihat Keranjang</span>
+      <i data-lucide="arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ========================================================
+       CART DRAWER
        ======================================================== -->
   <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="closeCartDrawer()"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Pre-Order">
     <div class="drawer-header">
       <div>
-        <h3>Keranjang Pre-Order</h3>
+        <h3>Keranjang Pesanan</h3>
         <span style="font-size: 0.68rem; color: var(--ruby); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;">Smoothie Therapy</span>
       </div>
-      <button class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Tutup keranjang">✕</button>
+      <button type="button" class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Tutup keranjang">✕</button>
     </div>
 
     <div class="drawer-items-list" id="cartDrawerItemsList"></div>
@@ -282,15 +432,15 @@
         <span>Total Bayar</span>
         <span id="drawerGrandTotal" style="color: var(--ink);">Rp 0</span>
       </div>
-      <button class="btn-ruby btn-checkout-folio" onclick="openCheckoutModal()">
-        <i data-lucide="send" style="width: 15px; height: 15px;"></i>
-        <span>Lanjut ke Formulir Pre-Order →</span>
+      <button type="button" class="btn-ruby btn-checkout-folio" onclick="openCheckoutModal()">
+        <i data-lucide="send" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+        <span>Lanjut ke Formulir Pesanan →</span>
       </button>
     </div>
   </aside>
 
   <!-- ========================================================
-       SLEEK MINIMALIST PRE-ORDER MODAL
+       CHECKOUT MODAL
        ======================================================== -->
   <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
     <div class="sleek-checkout-sheet">
@@ -298,12 +448,12 @@
         <div class="sheet-title-group">
           <h3 id="checkoutModalTitle">Konfirmasi Smoothie</h3>
           <div class="sheet-summary-badge ruby-badge">
-            <span id="checkoutBadgeCount">1 Menu</span>
+            <span id="checkoutBadgeCount">1 Porsi</span>
             <span>•</span>
             <span id="checkoutBadgeTotal">Rp 22.000</span>
           </div>
         </div>
-        <button class="sheet-close-btn" onclick="closeCheckoutModal()" aria-label="Tutup">✕</button>
+        <button type="button" class="sheet-close-btn" onclick="closeCheckoutModal()" aria-label="Tutup">✕</button>
       </div>
 
       <!-- Quick Item Chips Preview -->
@@ -317,8 +467,8 @@
           <input type="text" id="recipientNameInput" autocomplete="name" required placeholder="Nama lengkap">
         </div>
         <div class="sleek-input-field">
-          <label for="deliveryAddressInput">Alamat Pengiriman *</label>
-          <input type="text" id="deliveryAddressInput" autocomplete="street-address" required placeholder="Alamat jalan / no. rumah">
+          <label for="deliveryAddressInput">Alamat / Lokasi *</label>
+          <input type="text" id="deliveryAddressInput" autocomplete="street-address" required placeholder="Alamat lengkap / patokan lokasi">
         </div>
       </div>
 
@@ -335,7 +485,7 @@
       </div>
 
       <!-- Sleek Action Button -->
-      <button class="btn-sleek-checkout btn-ruby-checkout" id="btnSubmitOrder" onclick="executeOrderPayment()">
+      <button type="button" class="btn-sleek-checkout btn-ruby-checkout" id="btnSubmitOrder" onclick="executeOrderPayment()">
         <span>Pesan &amp; Atur Jadwal di WhatsApp</span>
         <strong id="btnPriceTag">Rp 22.000</strong>
       </button>
@@ -347,7 +497,7 @@
        ======================================================== -->
   <div class="modal-overlay" id="trackerModal" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
     <div class="modal-card" style="max-width: 480px; text-align: center;">
-      <button class="modal-close-x" onclick="closeTrackerModal()" aria-label="Tutup">✕</button>
+      <button type="button" class="modal-close-x" onclick="closeTrackerModal()" aria-label="Tutup">✕</button>
       <div class="section-tag ruby" style="margin-bottom: 8px;">
         <i data-lucide="check-circle" style="width: 12px; height: 12px;" aria-hidden="true"></i>
         <span>Pesanan Terkirim!</span>
@@ -356,23 +506,23 @@
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi transfer dan jadwal bersama tim Smoothie Therapy.</p>
 
       <div style="background: var(--bg-secondary); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 18px;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Kode Pesanan:</span>
           <strong style="color: var(--ruby);" id="trackerOrderCode">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Nama Pemesan:</span>
           <strong style="color: var(--ink);" id="trackerStudentText">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Alamat / Lokasi:</span>
           <strong style="color: var(--ink);" id="trackerAddressText">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
           <span style="color: var(--text-muted);">Pembayaran:</span>
           <strong style="color: var(--emerald);">Transfer (via WhatsApp)</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); gap: 10px;">
           <span style="color: var(--text-muted);">Total Bayar:</span>
           <strong style="color: var(--ink); font-size: 1rem;" id="trackerTotalText">Rp 0</strong>
         </div>
@@ -380,27 +530,27 @@
 
       <div id="trackerPayBox" style="margin-bottom: 14px;"></div>
 
-      <button class="btn-ruby" style="width: 100%; justify-content: center;" onclick="closeTrackerModal()">
+      <button type="button" class="btn-ruby" style="width: 100%; justify-content: center;" onclick="closeTrackerModal()">
         <span>Selesai &amp; Kembali ke Studio</span>
       </button>
     </div>
   </div>
 
   <!-- ========================================================
-       CONCIERGE CHATBOX (WHATSAPP & FAQ)
+       CONCIERGE CHATBOX (WHATSAPP & QUICK FAQ)
        ======================================================== -->
   <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Smoothie Therapy" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Smoothie Therapy">
     <div class="concierge-live-dot" aria-hidden="true"></div>
     <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Admin</span>
   </div>
 
-  <div class="concierge-window" id="conciergeWindow">
+  <div class="concierge-window" id="conciergeWindow" role="dialog" aria-label="Tanya Smoothie Therapy">
     <div class="concierge-header">
       <div>
         <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Care</h4>
         <span style="font-size: 0.68rem; color: var(--ruby); font-weight: 600;">● Siap Membantu Pesananmu</span>
       </div>
-      <button onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
+      <button type="button" onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
     </div>
 
     <!-- Direct Social Connections -->
@@ -413,17 +563,25 @@
       </a>
     </div>
 
+    <!-- Quick-Reply FAQ Buttons -->
+    <div class="concierge-faq-chips" aria-label="Pertanyaan Cepat">
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('tahan')">Berapa lama tahan dingin?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('bayar')">Cara bayar &amp; pengiriman?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('alergen')">Ada pilihan bebas susu?</button>
+      <button type="button" class="faq-chip-btn" onclick="askConciergeFaq('jadwal')">Bisa pesan hari ini?</button>
+    </div>
+
     <!-- Messages Body -->
     <div class="concierge-messages-body" id="conciergeMessagesBody">
       <div class="chat-msg bot">
-        Halo! Ada yang bisa kami bantu seputar Strawberry Smoothie Bowl, Malibu Mango, atau atur jadwal pengiriman?
+        Halo! Pilih pertanyaan cepat di atas atau ketik pertanyaanmu tentang Strawberry Smoothie Bowl, Malibu Mango, maupun pengiriman GoSend/GrabExpress &amp; Self-Pickup.
       </div>
     </div>
 
     <!-- Input Row -->
     <div class="concierge-input-row">
-      <input type="text" class="concierge-chat-input" id="conciergeChatInput" aria-label="Tulis pesan pertanyaan" placeholder="Tanya tentang rasa, harga, pengiriman..." onkeydown="handleConciergeKey(event)">
-      <button onclick="sendConciergeMessage()" style="color: var(--ruby); font-size: 0.82rem; font-weight: 700;">Kirim</button>
+      <input type="text" class="concierge-chat-input" id="conciergeChatInput" aria-label="Tulis pesan pertanyaan" placeholder="Ketik pertanyaanmu di sini..." onkeydown="handleConciergeKey(event)">
+      <button type="button" onclick="sendConciergeMessage()" style="color: var(--ruby); font-size: 0.82rem; font-weight: 700;">Kirim</button>
     </div>
   </div>
 
@@ -432,12 +590,12 @@
        ======================================================== -->
   <footer>
     <div class="container" style="text-align: center; padding-top: 40px; padding-bottom: 40px;">
-      <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Artisanal Superfood Bowls & Drinks.</p>
+      <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Smoothie Bowl &amp; Malibu Mango Segar.</p>
       
-      <div style="margin-top: 14px; display: flex; justify-content: center; gap: 20px; font-size: 0.82rem; font-weight: 600;">
-        <a href="../index.html" style="color: var(--ink);">← Beranda Utama Smoothie Therapy</a>
-        <span>•</span>
-        <a href="../salad/index.html" style="color: var(--emerald);">Chicken Salad Wrap Atelier →</a>
+      <div style="margin-top: 14px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 20px; font-size: 0.82rem; font-weight: 600;">
+        <a href="../index.html" style="color: var(--ink);">← Beranda Smoothie Therapy</a>
+        <span aria-hidden="true">•</span>
+        <a href="../salad/index.html" style="color: var(--emerald);">Chicken Salad Wrap Studio →</a>
       </div>
     </div>
   </footer>

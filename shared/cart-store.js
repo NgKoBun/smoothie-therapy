@@ -1,10 +1,34 @@
 /**
- * SMOOTHIE THERAPY — Unified Cart, Auto-Combo Engine & WhatsApp Payment Store
+ * SMOOTHIE THERAPY — Unified Cart, Auto-Combo Upsell Engine & WhatsApp Payment Store
  * Shared across index.html, salad/, and smoothie-bowls/
  */
 (function (global) {
   const CART_KEY = 'st_unified_cart_v1';
   const ORDERS_KEY = 'st_live_orders_v1';
+
+  const UPSELL_CATALOG = {
+    mango: {
+      title: 'Malibu Mango',
+      desc: 'Botol Higienis • Dingin Menyegarkan',
+      category: 'mango',
+      unitPrice: 20000,
+      qty: 1
+    },
+    wrap: {
+      title: 'Chicken Salad Wrap',
+      desc: 'Original Tortilla • Romaine • 100g Dada Ayam • Thousand Island',
+      category: 'wrap',
+      unitPrice: 25000,
+      qty: 1
+    },
+    bowl: {
+      title: 'Strawberry Smoothie Bowl',
+      desc: 'Paper Bowl • Granola & Buah Segar',
+      category: 'bowl',
+      unitPrice: 25000,
+      qty: 1
+    }
+  };
 
   function detectCategory(title) {
     const t = String(title || '').toLowerCase();
@@ -144,10 +168,13 @@
     const finalTotal = Math.max(0, subtotal - discount);
 
     let upsellHint = '';
+    let upsellType = null;
     if (discount === 0 && totalQty > 0) {
       if ((wraps > 0 || bowls > 0) && mangos === 0) {
+        upsellType = 'add-mango';
         upsellHint = '💡 Tambah 1 Malibu Mango untuk otomatis Hemat Rp 5.000 (Duo Combo)!';
       } else if (mangos > 0 && wraps === 0 && bowls === 0) {
+        upsellType = 'add-food';
         upsellHint = '💡 Tambah 1 Wrap atau Smoothie Bowl untuk otomatis Hemat Rp 5.000!';
       }
     }
@@ -158,8 +185,62 @@
       finalTotal,
       totalQty,
       promoBadges,
-      upsellHint
+      upsellHint,
+      upsellType
     };
+  }
+
+  function renderComboBannerHtml(totals) {
+    if (!totals) return '';
+    if (totals.discount > 0) {
+      return `
+        <div class="combo-savings-banner">
+          <strong>🎉 Auto-Combo Aktif: Hemat Rp ${totals.discount.toLocaleString('id-ID')}!</strong>
+          <span>${totals.promoBadges.join(' • ')}</span>
+        </div>
+      `;
+    }
+    if (totals.upsellType === 'add-mango') {
+      return `
+        <div class="combo-upsell-card">
+          <div class="combo-upsell-text">${totals.upsellHint}</div>
+          <div class="combo-upsell-actions">
+            <button type="button" class="btn-upsell-add" onclick="SmoothieStore.quickAddUpsell('mango')">+ Tambah Malibu Mango (Rp 20k → Hemat 5k)</button>
+          </div>
+        </div>
+      `;
+    }
+    if (totals.upsellType === 'add-food') {
+      return `
+        <div class="combo-upsell-card">
+          <div class="combo-upsell-text">${totals.upsellHint}</div>
+          <div class="combo-upsell-actions dual">
+            <button type="button" class="btn-upsell-add" onclick="SmoothieStore.quickAddUpsell('wrap')">+ Tambah Wrap</button>
+            <button type="button" class="btn-upsell-add secondary" onclick="SmoothieStore.quickAddUpsell('bowl')">+ Tambah Bowl</button>
+          </div>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function quickAddUpsell(kind) {
+    const template = UPSELL_CATALOG[kind];
+    if (!template) return getCart();
+    const updated = addItem(template);
+    const totals = calculateTotals(updated);
+
+    if (typeof global.dispatchEvent === 'function' && typeof global.CustomEvent === 'function') {
+      global.dispatchEvent(new CustomEvent('smoothie-cart-updated', { detail: { kind, totals } }));
+    }
+
+    const msg = totals.discount > 0
+      ? `🎉 ${template.title} ditambahkan! Auto-Combo aktif (Hemat Rp ${totals.discount.toLocaleString('id-ID')})`
+      : `${template.title} ditambahkan ke keranjang!`;
+    if (typeof global.notify === 'function') global.notify(msg);
+    else if (typeof global.notifyGuest === 'function') global.notifyGuest(msg);
+
+    return updated;
   }
 
   function pushLiveOrder(orderRecord) {
@@ -199,6 +280,7 @@
   global.SmoothieStore = {
     CART_KEY,
     ORDERS_KEY,
+    UPSELL_CATALOG,
     detectCategory,
     getCart,
     saveCart,
@@ -207,6 +289,8 @@
     removeItem,
     clearCart,
     calculateTotals,
+    renderComboBannerHtml,
+    quickAddUpsell,
     pushLiveOrder,
     generateOrderCode,
     renderPaymentCardHtml

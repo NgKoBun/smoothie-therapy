@@ -13,6 +13,7 @@ const smoothieData = {
     'strawberry-smoothie-bowl': {
       id: 'strawberry-smoothie-bowl',
       name: 'Strawberry Superfood Bowl',
+      shortName: 'Strawberry Bowl',
       desc: 'Stroberi & pisang beku, Greek yogurt, dan susu segar.',
       color: '#f43f5e',
       swirlColor: '#fb7185',
@@ -21,11 +22,13 @@ const smoothieData = {
       cals: 175,
       protein: 9.3,
       fiber: 4.5,
-      tag: 'Antioxidant & Creamy'
+      tag: 'Antioxidant & Creamy',
+      allergens: [{ id: 'dairy', label: '🥛 Susu & Yogurt (Dairy)', tone: 'dairy' }]
     },
     'malibu-mango': {
       id: 'malibu-mango',
       name: 'Malibu Mango Tropical',
+      shortName: 'Malibu Mango',
       desc: 'Mangga beku, nanas, pisang, santan kelapa & madu murni.',
       color: '#f59e0b',
       swirlColor: '#fbbf24',
@@ -34,7 +37,11 @@ const smoothieData = {
       cals: 231,
       protein: 2.4,
       fiber: 4.5,
-      tag: 'Tropical & Vitamin C'
+      tag: 'Tropical & Vitamin C',
+      allergens: [
+        { id: 'coconut', label: '🥥 Santan Kelapa', tone: 'coconut' },
+        { id: 'honey', label: '🍯 Madu Alami', tone: 'gluten' }
+      ]
     }
   },
 
@@ -42,20 +49,24 @@ const smoothieData = {
     'fresh-milk': {
       id: 'fresh-milk',
       name: 'Fresh Milk Creamy',
+      shortName: '+Fresh Milk',
       desc: '100ml susu segar murni • +61 kcal, 3.2g protein',
       price: 2000,
       cals: 61,
       protein: 3.2,
-      fiber: 0
+      fiber: 0,
+      allergens: [{ id: 'dairy', label: '🥛 Susu & Yogurt (Dairy)', tone: 'dairy' }]
     },
     'pure-honey': {
       id: 'pure-honey',
       name: 'Madu Murni Alami',
+      shortName: '+Madu Murni',
       desc: '1 sdm madu lebah alami • +45 kcal, antioksidan',
       price: 1000,
       cals: 45,
       protein: 0.1,
-      fiber: 0
+      fiber: 0,
+      allergens: [{ id: 'honey', label: '🍯 Madu Alami', tone: 'gluten' }]
     }
   },
 
@@ -63,32 +74,75 @@ const smoothieData = {
     'granola': {
       id: 'granola',
       name: 'Toasted Granola',
+      shortName: 'Toasted Granola',
       desc: '20g granola madu renyah • +98 kcal',
       price: 2000,
       cals: 98,
       protein: 2.7,
-      fiber: 1.8
+      fiber: 1.8,
+      allergens: [{ id: 'gluten', label: '🌾 Oat / Gluten (Granola)', tone: 'gluten' }]
     },
     'fresh-strawberry': {
       id: 'fresh-strawberry',
       name: 'Irisan Stroberi Segar',
+      shortName: 'Stroberi Segar',
       desc: '30g stroberi segar • +10 kcal, Vitamin C',
       price: 2000,
       cals: 10,
       protein: 0.2,
-      fiber: 0.6
+      fiber: 0.6,
+      allergens: []
     },
     'fresh-banana': {
       id: 'fresh-banana',
       name: 'Irisan Pisang Segar',
+      shortName: 'Pisang Segar',
       desc: '30g pisang Ambon segar • +27 kcal, kalium',
       price: 1000,
       cals: 27,
       protein: 0.3,
-      fiber: 0.8
+      fiber: 0.8,
+      allergens: []
     }
   }
 };
+
+// Three One-Click Signature Presets
+const BOWL_PRESETS = [
+  {
+    id: 'classic-strawberry',
+    badge: '⭐ Favorit',
+    title: 'Classic Strawberry Bowl',
+    summary: 'Strawberry Superfood Bowl • Toasted Granola • Irisan Stroberi Segar',
+    config: {
+      base: 'strawberry-smoothie-bowl',
+      booster: null,
+      toppings: ['granola', 'fresh-strawberry']
+    }
+  },
+  {
+    id: 'malibu-mango-tropical',
+    badge: '🥭 Segar Tropis',
+    title: 'Malibu Mango Tropical',
+    summary: 'Malibu Mango Botol 350ml • Booster Madu Murni Alami',
+    config: {
+      base: 'malibu-mango',
+      booster: 'pure-honey',
+      toppings: []
+    }
+  },
+  {
+    id: 'creamy-granola-bowl',
+    badge: '🥣 Ekstra Creamy',
+    title: 'Creamy Granola Bowl',
+    summary: 'Strawberry Bowl • Fresh Milk Creamy • Granola • Pisang Segar',
+    config: {
+      base: 'strawberry-smoothie-bowl',
+      booster: 'fresh-milk',
+      toppings: ['granola', 'fresh-banana']
+    }
+  }
+];
 
 // State
 let currentBowl = {
@@ -97,6 +151,7 @@ let currentBowl = {
   toppings: ['granola', 'fresh-strawberry']
 };
 
+let activeBowlPresetId = 'classic-strawberry';
 let orderBag = window.SmoothieStore ? SmoothieStore.getCart() : [];
 let activeOrderRecord = null;
 
@@ -108,10 +163,64 @@ window.addEventListener('storage', (e) => {
   }
 });
 
+window.addEventListener('smoothie-cart-updated', () => {
+  orderBag = SmoothieStore.getCart();
+  updateBagBadge();
+  renderCartDrawer();
+  if (document.getElementById('checkoutModal')?.classList.contains('open')) {
+    renderCheckoutMiniList();
+  }
+});
+
+function computeBowlMetrics(config) {
+  const base = smoothieData.bases[config.base] || smoothieData.bases['strawberry-smoothie-bowl'];
+  const booster = config.booster ? smoothieData.boosters[config.booster] : null;
+  const toppings = Array.isArray(config.toppings) ? config.toppings : [];
+
+  let cals = base.cals;
+  let prot = base.protein;
+  let fiber = base.fiber;
+  let price = base.price;
+
+  const allergenMap = new Map();
+  (base.allergens || []).forEach(a => allergenMap.set(a.id, a));
+
+  if (booster) {
+    cals += booster.cals;
+    prot += booster.protein;
+    fiber += booster.fiber;
+    price += booster.price;
+    (booster.allergens || []).forEach(a => allergenMap.set(a.id, a));
+  }
+
+  toppings.forEach(tKey => {
+    const t = smoothieData.toppings[tKey];
+    if (t) {
+      cals += t.cals;
+      prot += t.protein;
+      fiber += t.fiber;
+      price += t.price;
+      (t.allergens || []).forEach(a => allergenMap.set(a.id, a));
+    }
+  });
+
+  return {
+    base,
+    booster,
+    toppings,
+    cals: Math.round(cals),
+    prot: Math.round(prot * 10) / 10,
+    fiber: Math.round(fiber * 10) / 10,
+    price,
+    allergens: Array.from(allergenMap.values())
+  };
+}
+
 // ========================================================
 // INITIALIZATION
 // ========================================================
 function init() {
+  renderBowlPresets();
   renderControls();
   renderStage();
   updateNutrition();
@@ -126,6 +235,84 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
+}
+
+function renderBowlPresets() {
+  const grid = document.getElementById('signaturePresetsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = BOWL_PRESETS.map(preset => {
+    const m = computeBowlMetrics(preset.config);
+    const isActive = activeBowlPresetId === preset.id;
+    return `
+      <article class="preset-card ${isActive ? 'active' : ''}">
+        <div class="preset-top-row">
+          <span class="preset-badge">${preset.badge}</span>
+          <strong class="preset-price">${formatRupiah(m.price)}</strong>
+        </div>
+        <h3 class="preset-title">${preset.title}</h3>
+        <p class="preset-summary">${preset.summary}</p>
+        <div class="preset-macro-strip">
+          <span>${m.cals} kcal</span>
+          <span>•</span>
+          <span>${m.prot}g protein</span>
+          <span>•</span>
+          <span>${m.fiber}g serat</span>
+        </div>
+        <div class="preset-actions">
+          <button type="button" class="preset-btn-fill" onclick="applyBowlPreset('${preset.id}')">Isi ke Builder</button>
+          <button type="button" class="preset-btn-add" onclick="addBowlPresetToBag('${preset.id}')">+ Keranjang</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function applyBowlPreset(presetId) {
+  const preset = BOWL_PRESETS.find(p => p.id === presetId);
+  if (!preset) return;
+  activeBowlPresetId = preset.id;
+  currentBowl = {
+    base: preset.config.base,
+    booster: preset.config.booster,
+    toppings: [...preset.config.toppings]
+  };
+  refreshBowlStudio();
+  if (window.SmoothieMotion && window.SmoothieMotion.pulseStage) {
+    window.SmoothieMotion.pulseStage(document.getElementById('bowlStageSvgContainer'));
+  }
+  notifyGuest(`Paket "${preset.title}" diterapkan ke builder!`);
+}
+
+function addBowlPresetToBag(presetId) {
+  const preset = BOWL_PRESETS.find(p => p.id === presetId);
+  if (!preset) return;
+
+  const m = computeBowlMetrics(preset.config);
+  const toppingsList = m.toppings.map(tKey => smoothieData.toppings[tKey]?.name).filter(Boolean);
+
+  const item = {
+    id: 'bowl_' + preset.id + '_' + Date.now(),
+    title: preset.title,
+    desc: `${m.booster ? m.booster.name : 'Racikan Standar'} • ${toppingsList.length > 0 ? toppingsList.join(', ') : 'Tanpa topping tambahan'}`,
+    category: preset.config.base === 'malibu-mango' ? 'mango' : 'bowl',
+    unitPrice: m.price,
+    price: m.price,
+    qty: 1
+  };
+
+  orderBag = SmoothieStore.addItem(item);
+  updateBagBadge();
+  if (window.SmoothieMotion) {
+    window.SmoothieMotion.popBadge(document.getElementById('cartBadgeCount'));
+  }
+  const totals = SmoothieStore.calculateTotals(orderBag);
+  if (totals.discount > 0) {
+    notifyGuest(`🎉 Auto-Combo Aktif! Hemat ${formatRupiah(totals.discount)}`);
+  } else {
+    notifyGuest(`Ditambahkan: ${preset.title} (${formatRupiah(m.price)})`);
+  }
+  openCartDrawer();
 }
 
 // Render Controls
@@ -165,12 +352,14 @@ function pickRandomKey(obj) {
 }
 
 function refreshBowlStudio() {
+  renderBowlPresets();
   renderControls();
   renderStage();
   updateNutrition();
 }
 
 function surpriseMeBowl() {
+  activeBowlPresetId = null;
   currentBowl.base = pickRandomKey(smoothieData.bases);
   currentBowl.booster = Math.random() < 0.6 ? pickRandomKey(smoothieData.boosters) : null;
   currentBowl.toppings = Object.keys(smoothieData.toppings).filter(() => Math.random() < 0.5);
@@ -178,15 +367,19 @@ function surpriseMeBowl() {
 }
 
 function healthiestBowl() {
+  activeBowlPresetId = null;
   currentBowl.base = 'strawberry-smoothie-bowl';
   currentBowl.booster = 'fresh-milk';
   currentBowl.toppings = ['fresh-strawberry', 'fresh-banana'];
   refreshBowlStudio();
+  notifyGuest('Racikan segar & ringan diterapkan!');
 }
 
 function selectBase(key) {
+  activeBowlPresetId = null;
   const changed = currentBowl.base !== key;
   currentBowl.base = key;
+  renderBowlPresets();
   renderBaseTabs();
   renderStage();
   if (changed && window.SmoothieMotion) {
@@ -218,7 +411,9 @@ function renderBoosters() {
 }
 
 function selectBooster(key) {
+  activeBowlPresetId = null;
   currentBowl.booster = (currentBowl.booster === key) ? null : key;
+  renderBowlPresets();
   renderBoosters();
   renderStage();
   updateNutrition();
@@ -247,12 +442,14 @@ function renderToppings() {
 }
 
 function toggleTopping(key) {
+  activeBowlPresetId = null;
   const idx = currentBowl.toppings.indexOf(key);
   if (idx > -1) {
     currentBowl.toppings.splice(idx, 1);
   } else {
     currentBowl.toppings.push(key);
   }
+  renderBowlPresets();
   renderToppings();
   renderStage();
   updateNutrition();
@@ -527,32 +724,33 @@ function renderStage() {
   `;
 }
 
-// 3. Nutrition & Price Calculations with Animated Gauges
+// 3. Nutrition, Chips, Allergens & Price Calculations
 function updateNutrition() {
-  const base = smoothieData.bases[currentBowl.base] || smoothieData.bases['strawberry-smoothie-bowl'];
-  const booster = smoothieData.boosters[currentBowl.booster];
+  const m = computeBowlMetrics(currentBowl);
 
-  let cals = base.cals;
-  let prot = base.protein;
-  let fiber = base.fiber;
-  let price = base.price;
-
-  if (booster) {
-    cals += booster.cals;
-    prot += booster.protein;
-    fiber += booster.fiber;
-    price += booster.price;
+  // Selected Ingredient Chips
+  const chipsRow = document.getElementById('selectedChipsRow');
+  if (chipsRow) {
+    const chips = [
+      currentBowl.base === 'malibu-mango' ? `🥭 ${m.base.shortName}` : `🍓 ${m.base.shortName}`
+    ];
+    if (m.booster) chips.push(`✨ ${m.booster.shortName}`);
+    m.toppings.forEach(tKey => {
+      const t = smoothieData.toppings[tKey];
+      if (t) chips.push(`🥣 ${t.shortName}`);
+    });
+    chipsRow.innerHTML = chips.map(c => `<span class="preview-chip">${c}</span>`).join('');
   }
 
-  currentBowl.toppings.forEach(tKey => {
-    const t = smoothieData.toppings[tKey];
-    if (t) {
-      cals += t.cals;
-      prot += t.protein;
-      fiber += t.fiber;
-      price += t.price;
+  // Dynamic Active Allergen Warnings
+  const allergensRow = document.getElementById('activeAllergensRow');
+  if (allergensRow) {
+    const pills = m.allergens.map(a => `<span class="allergen-pill ${a.tone}">${a.label}</span>`);
+    if (!m.allergens.some(a => a.id === 'dairy')) {
+      pills.push('<span class="allergen-pill safe">✅ Bebas Susu (Dairy-Free)</span>');
     }
-  });
+    allergensRow.innerHTML = pills.join('');
+  }
 
   const calsEl = document.getElementById('hudCals');
   const protEl = document.getElementById('hudProtein');
@@ -560,15 +758,15 @@ function updateNutrition() {
   const priceEl = document.getElementById('hudPrice');
 
   if (window.SmoothieMotion && window.SmoothieMotion.animateNumber) {
-    window.SmoothieMotion.animateNumber(calsEl, Math.round(cals), (v) => `${Math.round(v)} kcal`, 380);
-    window.SmoothieMotion.animateNumber(protEl, prot, (v) => `${Math.round(v * 10) / 10}g`, 380);
-    window.SmoothieMotion.animateNumber(fiberEl, fiber, (v) => `${Math.round(v * 10) / 10}g`, 380);
-    window.SmoothieMotion.animateNumber(priceEl, price, (v) => formatRupiah(Math.round(v / 100) * 100), 420);
+    window.SmoothieMotion.animateNumber(calsEl, m.cals, (v) => `${Math.round(v)} kcal`, 380);
+    window.SmoothieMotion.animateNumber(protEl, m.prot, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(fiberEl, m.fiber, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(priceEl, m.price, (v) => formatRupiah(Math.round(v / 100) * 100), 420);
   } else {
-    if (calsEl) calsEl.textContent = `${Math.round(cals)} kcal`;
-    if (protEl) protEl.textContent = `${Math.round(prot * 10) / 10}g`;
-    if (fiberEl) fiberEl.textContent = `${Math.round(fiber * 10) / 10}g`;
-    if (priceEl) priceEl.textContent = formatRupiah(price);
+    if (calsEl) calsEl.textContent = `${m.cals} kcal`;
+    if (protEl) protEl.textContent = `${m.prot}g`;
+    if (fiberEl) fiberEl.textContent = `${m.fiber}g`;
+    if (priceEl) priceEl.textContent = formatRupiah(m.price);
   }
 
   // Animated Nutrient Gauges
@@ -577,15 +775,15 @@ function updateNutrition() {
   const fiberBar = document.getElementById('hudFiberBar');
 
   if (calsBar) {
-    const calsPct = Math.min(100, Math.max(12, Math.round((cals / 450) * 100)));
+    const calsPct = Math.min(100, Math.max(12, Math.round((m.cals / 450) * 100)));
     calsBar.style.width = `${calsPct}%`;
   }
   if (protBar) {
-    const protPct = Math.min(100, Math.max(12, Math.round((prot / 25) * 100)));
+    const protPct = Math.min(100, Math.max(12, Math.round((m.prot / 25) * 100)));
     protBar.style.width = `${protPct}%`;
   }
   if (fiberBar) {
-    const fiberPct = Math.min(100, Math.max(12, Math.round((fiber / 14) * 100)));
+    const fiberPct = Math.min(100, Math.max(12, Math.round((m.fiber / 14) * 100)));
     fiberBar.style.width = `${fiberPct}%`;
   }
 }
@@ -628,27 +826,41 @@ function addCustomBowlToBag() {
 }
 
 function renderComboBannerHtml(totals) {
-  if (totals.discount > 0) {
-    return `
-      <div class="combo-savings-banner">
-        <strong>🎉 Auto-Combo Aktif: Hemat ${formatRupiah(totals.discount)}!</strong>
-        <span>${totals.promoBadges.join(' • ')}</span>
-      </div>
-    `;
-  }
-  if (totals.upsellHint) {
-    return `<div class="combo-upsell-hint">${totals.upsellHint}</div>`;
-  }
-  return '';
+  return SmoothieStore.renderComboBannerHtml ? SmoothieStore.renderComboBannerHtml(totals) : '';
 }
 
 // ========================================================
-// CART FOLIO & DRAWER (UNIFIED ACROSS ALL PAGES)
+// CART FOLIO, DRAWER & MOBILE STICKY CART BAR
 // ========================================================
 function updateBagBadge() {
   orderBag = SmoothieStore.getCart();
+  const totals = SmoothieStore.calculateTotals(orderBag);
   const badge = document.getElementById('cartBadgeCount');
-  if (badge) badge.textContent = orderBag.reduce((sum, item) => sum + (item.qty || 1), 0);
+  if (badge) badge.textContent = totals.totalQty;
+  updateMobileCartBar(totals);
+}
+
+function updateMobileCartBar(totals) {
+  const bar = document.getElementById('mobileStickyCartBar');
+  const countEl = document.getElementById('mobileCartCount');
+  const totalEl = document.getElementById('mobileCartTotal');
+  const savingsEl = document.getElementById('mobileCartSavings');
+  if (!bar) return;
+
+  const hasItems = totals.totalQty > 0;
+  bar.classList.toggle('visible', hasItems);
+  document.body.classList.toggle('has-mobile-cart-bar', hasItems);
+
+  if (countEl) countEl.textContent = `${totals.totalQty} Porsi`;
+  if (totalEl) totalEl.textContent = formatRupiah(totals.finalTotal);
+  if (savingsEl) {
+    if (totals.discount > 0) {
+      savingsEl.textContent = `Hemat ${formatRupiah(totals.discount)}`;
+      savingsEl.style.display = 'inline-flex';
+    } else {
+      savingsEl.style.display = 'none';
+    }
+  }
 }
 
 function openCartDrawer() {
@@ -919,8 +1131,27 @@ function closeTrackerModal() {
 }
 
 // ========================================================
-// CONCIERGE CHATBOX
+// CONCIERGE CHATBOX WITH QUICK-REPLY FAQS
 // ========================================================
+const CONCIERGE_FAQS = {
+  'tahan': {
+    question: 'Berapa lama tahan dingin?',
+    answer: 'Smoothie Bowl paling nikmat segera setelah sampai (2–3 jam di suhu ruang) agar tetap kental seperti gelato. Malibu Mango bisa disimpan di kulkas hingga 12 jam dan tetap segar!'
+  },
+  'bayar': {
+    question: 'Cara bayar & pengiriman?',
+    answer: 'Pembayaran via Transfer setelah kamu kirim pesanan ke WhatsApp. Pengiriman bisa pakai GoSend / GrabExpress instan, atau Self-Pickup sesuai jadwal yang kita atur bersama di WhatsApp!'
+  },
+  'alergen': {
+    question: 'Ada pilihan bebas susu?',
+    answer: 'Ada! Pilih basis Malibu Mango Tropical (pakai santan kelapa murni, tanpa susu/yogurt) dan jangan pilih booster Fresh Milk. Untuk bebas gluten, cukup lepas topping Granola di Langkah 03.'
+  },
+  'jadwal': {
+    question: 'Bisa pesan hari ini?',
+    answer: 'Bisa! Kami melayani pembuatan segar di hari yang sama (same-day made-to-order) maupun Pre-Order untuk jadwal hari berikutnya. Langsung tulis jam yang kamu inginkan di kolom catatan atau WhatsApp!'
+  }
+};
+
 function toggleConcierge() {
   const win = document.getElementById('conciergeWindow');
   if (!win) return;
@@ -931,59 +1162,77 @@ function handleConciergeKey(e) {
   if (e.key === 'Enter') sendConciergeMessage();
 }
 
-function sendConciergeMessage() {
-  const input = document.getElementById('conciergeChatInput');
+function appendConciergeReply(userText, botHtml) {
   const body = document.getElementById('conciergeMessagesBody');
-  if (!input || !body) return;
-
-  const text = input.value.trim();
-  if (!text) return;
+  if (!body) return;
 
   const userDiv = document.createElement('div');
   userDiv.className = 'chat-msg user';
-  userDiv.textContent = text;
+  userDiv.textContent = userText;
   body.appendChild(userDiv);
-  input.value = '';
+  body.scrollTop = body.scrollHeight;
 
   setTimeout(() => {
     const botDiv = document.createElement('div');
     botDiv.className = 'chat-msg bot';
-
-    const lower = text.toLowerCase();
-    if (lower.includes('harga') || lower.includes('price')) {
-      botDiv.textContent = "Harga smoothie bowl & minuman racikan Malibu Mango berkisar antara Rp 15.000 hingga Rp 25.000 sesuai kustomisasi pilihan Anda!";
-    } else if (lower.includes('mango') || lower.includes('malibu')) {
-      botDiv.textContent = "Malibu Mango adalah minuman smoothie tropis dalam botol dari campuran mangga, pisang, nanas, santan gurih, madu murni, dan es segar!";
-    } else if (lower.includes('jadwal') || lower.includes('waktu') || lower.includes('jam') || lower.includes('bayar') || lower.includes('transfer')) {
-      botDiv.textContent = "Waktu pengiriman/pengambilan dan detail pembayaran transfer bisa langsung kita atur fleksibel lewat WhatsApp setelah kamu kirim pesanan!";
-    } else if (lower.includes('buah') || lower.includes('bahan')) {
-      botDiv.textContent = "Kami menggunakan 100% buah beku asli (frozen strawberry, banana, mango, pineapple) tanpa pemanis buatan berlebih atau bahan pengawet!";
-    } else {
-      botDiv.textContent = "Halo! Silakan pilih menu di atas atau chat langsung tim Smoothie Therapy di WhatsApp jika ada pertanyaan!";
-    }
-
+    botDiv.innerHTML = botHtml;
     body.appendChild(botDiv);
     body.scrollTop = body.scrollHeight;
-  }, 450);
+  }, 300);
+}
 
-  body.scrollTop = body.scrollHeight;
+function askConciergeFaq(topicKey) {
+  const faq = CONCIERGE_FAQS[topicKey];
+  if (!faq) return;
+  appendConciergeReply(faq.question, faq.answer);
+}
+
+function sendConciergeMessage() {
+  const input = document.getElementById('conciergeChatInput');
+  if (!input) return;
+
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  const lower = text.toLowerCase();
+  let reply = '';
+  if (lower.includes('tahan') || lower.includes('dingin') || lower.includes('kulkas') || lower.includes('cair')) {
+    reply = CONCIERGE_FAQS['tahan'].answer;
+  } else if (lower.includes('bayar') || lower.includes('transfer') || lower.includes('kirim') || lower.includes('gosend') || lower.includes('grab')) {
+    reply = CONCIERGE_FAQS['bayar'].answer;
+  } else if (lower.includes('susu') || lower.includes('dairy') || lower.includes('alerg') || lower.includes('gluten') || lower.includes('granola')) {
+    reply = CONCIERGE_FAQS['alergen'].answer;
+  } else if (lower.includes('hari ini') || lower.includes('jadwal') || lower.includes('waktu') || lower.includes('jam') || lower.includes('po')) {
+    reply = CONCIERGE_FAQS['jadwal'].answer;
+  } else if (lower.includes('harga') || lower.includes('price')) {
+    reply = 'Strawberry Smoothie Bowl mulai Rp 22.000 dan Malibu Mango mulai Rp 18.000. Tambah 1 Malibu Mango bersama Bowl/Wrap untuk otomatis Hemat Rp 5.000!';
+  } else if (lower.includes('mango') || lower.includes('malibu')) {
+    reply = 'Malibu Mango adalah smoothie tropis dalam botol 350ml dari mangga beku, nanas, pisang, santan kelapa gurih, dan madu murni!';
+  } else {
+    reply = `Pertanyaanmu bisa langsung dibantu tim Smoothie Therapy lewat WhatsApp ya:<br><a href="https://wa.me/628118411410?text=${encodeURIComponent('Halo Smoothie Therapy, saya mau tanya: ' + text)}" target="_blank" rel="noopener" style="color: var(--ruby); font-weight: 700; text-decoration: underline;">💬 Lanjut ke WhatsApp →</a>`;
+  }
+
+  appendConciergeReply(text, reply);
 }
 
 function notifyGuest(msg) {
   const toast = document.createElement('div');
   toast.style.position = 'fixed';
-  toast.style.bottom = '24px';
+  toast.style.bottom = document.body.classList.contains('has-mobile-cart-bar') ? '90px' : '24px';
   toast.style.left = '50%';
   toast.style.transform = 'translateX(-50%)';
   toast.style.background = '#1c1613';
   toast.style.color = '#ffffff';
-  toast.style.padding = '12px 24px';
+  toast.style.padding = '11px 20px';
   toast.style.borderRadius = '9999px';
   toast.style.border = '1px solid rgba(255,255,255,0.12)';
   toast.style.boxShadow = '0 12px 30px rgba(28,22,19,0.24)';
   toast.style.zIndex = '9999';
-  toast.style.fontSize = '0.88rem';
+  toast.style.fontSize = '0.84rem';
   toast.style.fontWeight = '600';
+  toast.style.maxWidth = 'calc(100vw - 28px)';
+  toast.style.textAlign = 'center';
   toast.textContent = msg;
 
   document.body.appendChild(toast);

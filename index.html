@@ -812,6 +812,103 @@
     }
 
     /* =====================================================================
+       HOW TO ORDER & DELIVERY SECTION ("CARA PESAN & PENGIRIMAN")
+       ===================================================================== */
+    .how-to-order-section {
+      padding: 82px 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .order-step-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+    .order-step-card:hover {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .order-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .order-step-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+    .order-step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .order-step-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+    .order-step-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.64;
+    }
+    .delivery-info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .delivery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
        EDITORIAL BRAND MANIFESTO & 3 PILLARS (PURE WHITE)
        ===================================================================== */
     .philosophy-band {
@@ -1715,6 +1812,7 @@
       .products-grid,
       .combos-banner,
       .studios-duo-grid,
+      .steps-grid,
       .pillars-grid,
       .footer-grid {
         grid-template-columns: 1fr;
@@ -1744,7 +1842,8 @@
       .chip-price { font-size: 1.05rem; }
       .menu-showcase-section,
       .combos-section,
-      .studios-hub-section {
+      .studios-hub-section,
+      .how-to-order-section {
         padding: 64px 0;
       }
       .studio-portal-card {
@@ -1829,6 +1928,7 @@
         <a href="#menu" class="nav-link">Menu</a>
         <a href="#combos" class="nav-link">Paket Hemat</a>
         <a href="#studios" class="nav-link">Studios</a>
+        <a href="#cara-pesan" class="nav-link">Cara Pesan</a>
         <a href="#reviews" class="nav-link">Ulasan</a>
       </div>
 
@@ -2147,6 +2247,67 @@
     </div>
   </section>
 
+  <!-- How to Order & Delivery Section -->
+  <section class="how-to-order-section" id="cara-pesan" aria-label="Cara Pesan dan Pengiriman">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 42px;">
+        <span class="section-tag">Fresh Made-to-Order</span>
+        <h2 class="section-title">Cara Pesan &amp; <em>Pengiriman</em></h2>
+        <p class="section-desc">
+          Semua menu diracik segar saat dipesan—bisa pesan untuk hari yang sama maupun jadwalkan Pre-Order untuk besok, kantor, atau acara komunitas.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="order-step-card">
+          <div class="order-step-top">
+            <span class="order-step-badge">Langkah 01</span>
+            <div class="order-step-icon" style="background: var(--berry-soft); color: var(--berry);">
+              <i data-lucide="sliders-horizontal" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <h3>Pilih Menu atau Rakit di Studio</h3>
+          <p>
+            Pilih menu favorit langsung dari katalog atau kustomisasi saus, topping, dan porsi protein di Interactive Studio. Padukan makanan &amp; minuman untuk diskon Auto-Combo otomatis hingga Rp 10.000.
+          </p>
+        </div>
+
+        <div class="order-step-card">
+          <div class="order-step-top">
+            <span class="order-step-badge">Langkah 02</span>
+            <div class="order-step-icon" style="background: var(--mango-soft); color: var(--mango);">
+              <i data-lucide="clock" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <h3>Same-Day atau Jadwalkan Pre-Order</h3>
+          <p>
+            Isi nama, alamat tujuan, serta jam kirim atau ambil yang kamu inginkan di form keranjang. Pesan hari ini (made-to-order) atau pesan lebih awal untuk hari berikutnya agar slot tetap aman.
+          </p>
+        </div>
+
+        <div class="order-step-card">
+          <div class="order-step-top">
+            <span class="order-step-badge">Langkah 03</span>
+            <div class="order-step-icon" style="background: var(--sage-soft); color: var(--sage);">
+              <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <h3>Konfirmasi Transfer &amp; Pengiriman via WA</h3>
+          <p>
+            Kirim pesanan ke WhatsApp resmi kami. Tim Smoothie Therapy akan mengonfirmasi detail transfer serta mengatur pengiriman instan via GoSend / GrabExpress atau Self-Pickup sesuai jadwalmu.
+          </p>
+        </div>
+      </div>
+
+      <div class="delivery-info-strip">
+        <span class="delivery-pill"><i data-lucide="bike" style="width: 14px; height: 14px; color: var(--sage);"></i> GoSend &amp; GrabExpress Instant</span>
+        <span class="delivery-pill"><i data-lucide="store" style="width: 14px; height: 14px; color: var(--caramel);"></i> Self-Pickup Fleksibel</span>
+        <span class="delivery-pill"><i data-lucide="calendar-check" style="width: 14px; height: 14px; color: var(--berry);"></i> Same-Day &amp; Advance Pre-Order</span>
+        <span class="delivery-pill"><i data-lucide="landmark" style="width: 14px; height: 14px; color: var(--ink);"></i> Pembayaran Transfer via WhatsApp</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Brand Story & 3 Pillars -->
   <section class="philosophy-band">
     <div class="container">
@@ -2244,7 +2405,7 @@
       <div class="checkout-grid-2col">
         <div class="sleek-input-field">
           <label for="reviewNameInput">Nama Kamu *</label>
-          <input type="text" id="reviewNameInput" maxlength="40" placeholder="Misal: Nadia (11-B)">
+          <input type="text" id="reviewNameInput" maxlength="40" placeholder="Misal: Nadia">
         </div>
         <div class="sleek-input-field">
           <label for="reviewMenuSelect">Menu Favorit</label>
@@ -2414,7 +2575,7 @@
       </div>
 
       <div>
-        <span class="qr-modal-url" id="qrModalUrlText">https://whatdoyouwantk.github.io/smoothie-therapy/</span>
+        <span class="qr-modal-url" id="qrModalUrlText">https://smoothie-therapy.vercel.app</span>
       </div>
 
       <div class="qr-modal-actions">
@@ -2456,6 +2617,7 @@
           <div class="footer-links">
             <a href="#menu">Menu Utama</a>
             <a href="#combos">Paket Hemat Duo &amp; Trio</a>
+            <a href="#cara-pesan">Cara Pesan &amp; Pengiriman</a>
             <a href="./smoothie-bowls/index.html">Smoothie &amp; Malibu Studio</a>
             <a href="./salad/index.html">Chicken Salad Wrap Studio</a>
             <a href="#reviews">Ulasan Pembeli</a>
@@ -2582,18 +2744,7 @@
     }
 
     function renderComboBannerHtml(totals) {
-      if (totals.discount > 0) {
-        return `
-          <div class="combo-savings-banner">
-            <strong>🎉 Auto-Combo Aktif: Hemat ${formatRupiah(totals.discount)}!</strong>
-            <span>${totals.promoBadges.join(' • ')} (Subtotal ${formatRupiah(totals.subtotal)})</span>
-          </div>
-        `;
-      }
-      if (totals.upsellHint) {
-        return `<div class="combo-upsell-hint">${totals.upsellHint}</div>`;
-      }
-      return '';
+      return SmoothieStore.renderComboBannerHtml(totals);
     }
 
     function updateCartUI() {
@@ -2830,6 +2981,21 @@
     window.addEventListener('storage', (e) => {
       if (e.key === SmoothieStore.CART_KEY) updateCartUI();
     });
+    window.addEventListener('smoothie-cart-updated', (e) => {
+      updateCartUI();
+      if (document.getElementById('preOrderModal')?.classList.contains('open')) {
+        renderCheckoutMiniList();
+      }
+      const added = e?.detail?.added;
+      if (added) {
+        const totals = SmoothieStore.calculateTotals(SmoothieStore.getCart());
+        if (totals.discount > 0) {
+          notify(`🎉 ${added.title} ditambahkan! Auto-Combo Hemat ${formatRupiah(totals.discount)}`);
+        } else {
+          notify(`Ditambahkan: ${added.title}`);
+        }
+      }
+    });
     document.addEventListener('DOMContentLoaded', () => {
       updateCartUI();
     });
@@ -2852,7 +3018,7 @@
     }
 
     function copyQrModalLink() {
-      const url = document.getElementById('qrModalUrlText')?.innerText?.trim() || 'https://whatdoyouwantk.github.io/smoothie-therapy/';
+      const url = document.getElementById('qrModalUrlText')?.innerText?.trim() || 'https://smoothie-therapy.vercel.app';
       navigator.clipboard.writeText(url).then(() => {
         const btn = document.getElementById('qrCopyBtnLabel');
         if (btn) {

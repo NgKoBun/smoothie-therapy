@@ -253,6 +253,15 @@ window.addEventListener('storage', (e) => {
   }
 });
 
+window.addEventListener('smoothie-cart-updated', () => {
+  orderBag = SmoothieStore.getCart();
+  updateBagBadge();
+  renderCartDrawer();
+  if (document.getElementById('checkoutModal')?.classList.contains('open')) {
+    renderCheckoutMiniList();
+  }
+});
+
 // ========================================================
 // CALCULATION HELPER
 // ========================================================
@@ -787,18 +796,7 @@ function addCustomWrapToBag() {
 }
 
 function renderComboBannerHtml(totals) {
-  if (totals.discount > 0) {
-    return `
-      <div class="combo-savings-banner">
-        <strong>🎉 Auto-Combo Aktif: Hemat ${formatRupiah(totals.discount)}!</strong>
-        <span>${totals.promoBadges.join(' • ')}</span>
-      </div>
-    `;
-  }
-  if (totals.upsellHint) {
-    return `<div class="combo-upsell-hint">${totals.upsellHint}</div>`;
-  }
-  return '';
+  return SmoothieStore.renderComboBannerHtml ? SmoothieStore.renderComboBannerHtml(totals) : '';
 }
 
 // ========================================================
