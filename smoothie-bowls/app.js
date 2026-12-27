@@ -152,7 +152,7 @@ function renderBaseTabs() {
         </div>
         <p class="option-card-desc">${b.desc}</p>
         <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-          <span style="font-size: 0.68rem; padding: 3px 9px; border-radius: 9999px; background: rgba(255,255,255,0.05); color: ${b.swirlColor}; font-weight: 600;">${b.tag}</span>
+          <span style="font-size: 0.68rem; padding: 3px 10px; border-radius: 9999px; background: #ffffff; border: 1px solid #ebe4db; color: #5c5047; font-weight: 700;">${b.tag}</span>
           <span class="option-card-price" style="color: ${b.color}; font-size: 0.88rem;">${formatRupiah(b.price)}</span>
         </div>
       </div>
@@ -238,7 +238,7 @@ function renderToppings() {
         <div class="option-card-header">
           <span class="option-card-title">${item.name}</span>
           <span style="display: inline-flex; align-items: center; gap: 7px;">
-            <span class="option-card-price" style="color: #fb7185;">+${formatRupiah(item.price)}</span>
+            <span class="option-card-price" style="color: var(--ruby);">+${formatRupiah(item.price)}</span>
             <span class="option-check-dot" aria-hidden="true">✓</span>
           </span>
         </div>
@@ -430,7 +430,7 @@ function renderStage() {
     }
 
     stage.innerHTML = `
-      <svg viewBox="0 0 280 280" role="img" aria-label="Preview botol dingin Malibu Mango" class="svg-bowl-stage" style="width: 100%; height: 100%; filter: drop-shadow(0 18px 36px rgba(0,0,0,0.75));">
+      <svg viewBox="0 0 280 280" role="img" aria-label="Preview botol dingin Malibu Mango" class="svg-bowl-stage" style="width: 100%; height: 100%; filter: drop-shadow(0 16px 26px rgba(28,22,19,0.18));">
         <defs>
           <linearGradient id="juiceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#fef08a"/>
@@ -490,7 +490,7 @@ function renderStage() {
 
   // Render Premium Eco Bowl Graphic with Tactile Depth
   stage.innerHTML = `
-    <svg viewBox="0 0 280 280" role="img" aria-label="Preview ${base.name}" class="svg-bowl-stage" style="width: 100%; height: 100%; filter: drop-shadow(0 18px 36px rgba(0,0,0,0.75));">
+    <svg viewBox="0 0 280 280" role="img" aria-label="Preview ${base.name}" class="svg-bowl-stage" style="width: 100%; height: 100%; filter: drop-shadow(0 16px 26px rgba(28,22,19,0.18));">
       <defs>
         <!-- Gelato Smoothie Radial Gradient -->
         <radialGradient id="bowlInnerGrad" cx="45%" cy="40%" r="65%">
@@ -498,20 +498,20 @@ function renderStage() {
           <stop offset="55%" stop-color="${base.color}"/>
           <stop offset="100%" stop-color="${base.bowlFill}"/>
         </radialGradient>
-        <!-- Bowl Rim Gradient -->
+        <!-- Bowl Rim Gradient (Warm Ceramic Porcelain) -->
         <linearGradient id="bowlRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="100%" stop-color="#94a3b8"/>
+          <stop offset="100%" stop-color="#ede6dc"/>
         </linearGradient>
         <!-- Soft Drop Shadow Filter -->
         <filter id="dropShadowSoft" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.35"/>
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.2"/>
         </filter>
       </defs>
 
-      <!-- Eco Paper Bowl Outer -->
-      <ellipse cx="140" cy="145" rx="122" ry="105" fill="#1e1b18" stroke="#d4af37" stroke-width="2.5"/>
-      <ellipse cx="140" cy="140" rx="114" ry="96" fill="url(#bowlRimGrad)" opacity="0.9"/>
+      <!-- Artisanal White Ceramic Paper Bowl Outer -->
+      <ellipse cx="140" cy="145" rx="122" ry="105" fill="#f7f2eb" stroke="#dfd4c6" stroke-width="2.5"/>
+      <ellipse cx="140" cy="140" rx="114" ry="96" fill="url(#bowlRimGrad)" opacity="0.98"/>
 
       <!-- Thick Gelato Smoothie Base -->
       <ellipse cx="140" cy="140" rx="108" ry="90" fill="url(#bowlInnerGrad)"/>
@@ -687,7 +687,7 @@ function renderCartDrawer() {
   if (orderBag.length === 0) {
     list.innerHTML = `
       <div style="text-align: center; padding: 40px 10px; color: var(--text-muted);">
-        <i data-lucide="shopping-bag" style="width: 44px; height: 44px; color: #fb7185; opacity: 0.5; margin-bottom: 12px;"></i>
+        <i data-lucide="shopping-bag" style="width: 44px; height: 44px; color: var(--ruby); opacity: 0.65; margin-bottom: 12px;"></i>
         <h4>Keranjang Pesanan Kosong</h4>
         <p style="font-size: 0.85rem; margin-top: 6px;">Pilih Strawberry Smoothie Bowl atau Malibu Mango, atau gabungkan dengan Chicken Wrap — keranjang otomatis tersinkron!</p>
       </div>
@@ -702,9 +702,9 @@ function renderCartDrawer() {
     <div class="cart-item-card">
       <div class="cart-item-title">#${index + 1} ${item.title}</div>
       <div class="cart-item-desc">${item.desc || item.details || ''}</div>
-      ${item.toppings ? `<div class="cart-item-desc" style="color: #fb7185; font-size: 0.72rem;">${item.toppings}</div>` : ''}
+      ${item.toppings ? `<div class="cart-item-desc" style="color: var(--ruby); font-weight: 600; font-size: 0.72rem;">${item.toppings}</div>` : ''}
       <div class="cart-item-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-        <span class="cart-item-price" style="color: #fb7185;">${formatRupiah(item.price)} <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: normal;">(${formatRupiah(item.unitPrice)}/porsi)</span></span>
+        <span class="cart-item-price" style="color: var(--ink);">${formatRupiah(item.price)} <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: normal;">(${formatRupiah(item.unitPrice)}/porsi)</span></span>
         <div style="display: flex; align-items: center; gap: 8px;">
           <div class="qty-stepper">
             <button class="qty-btn" onclick="changeBowlQty('${item.id}', -1)" title="Kurangi" aria-label="Kurangi jumlah">−</button>
@@ -826,13 +826,7 @@ function setPaymentMethod(method) {
   const hintEl = document.getElementById('payHintText');
   if (hintEl) {
     hintEl.textContent = hints[method] || '';
-    if (method === 'cash') {
-      hintEl.style.borderColor = 'rgba(245, 158, 11, 0.4)';
-      hintEl.style.color = '#fde68a';
-    } else {
-      hintEl.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-      hintEl.style.color = '#cbd5e1';
-    }
+    hintEl.style.color = method === 'cash' ? '#92400e' : '#6e6259';
   }
 
   const totals = SmoothieStore.calculateTotals(orderBag);
@@ -1020,12 +1014,12 @@ function notifyGuest(msg) {
   toast.style.bottom = '24px';
   toast.style.left = '50%';
   toast.style.transform = 'translateX(-50%)';
-  toast.style.background = '#141210';
+  toast.style.background = '#1c1613';
   toast.style.color = '#ffffff';
   toast.style.padding = '12px 24px';
   toast.style.borderRadius = '9999px';
-  toast.style.border = '1px solid #fb7185';
-  toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.8)';
+  toast.style.border = '1px solid rgba(255,255,255,0.12)';
+  toast.style.boxShadow = '0 12px 30px rgba(28,22,19,0.24)';
   toast.style.zIndex = '9999';
   toast.style.fontSize = '0.88rem';
   toast.style.fontWeight = '600';

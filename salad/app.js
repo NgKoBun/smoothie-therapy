@@ -386,7 +386,7 @@ function renderStage() {
 
   const stageLabel = `Preview wrap: ${base.name}, ${greens.name}, Boneless Chicken, ${dressing.name}`;
   stage.innerHTML = `
-    <svg viewBox="0 0 280 280" role="img" aria-label="${stageLabel}" class="wrap-svg-graphic" style="width: 100%; height: 100%; filter: drop-shadow(0 18px 32px rgba(0,0,0,0.65));">
+    <svg viewBox="0 0 280 280" role="img" aria-label="${stageLabel}" class="wrap-svg-graphic" style="width: 100%; height: 100%; filter: drop-shadow(0 16px 26px rgba(28,22,19,0.18));">
       <defs>
         <!-- Tortilla Wrap Skin Gradient -->
         <radialGradient id="wrapSkinGrad" cx="45%" cy="40%" r="65%">
@@ -734,13 +734,7 @@ function setPaymentMethod(method) {
   const hintEl = document.getElementById('payHintText');
   if (hintEl) {
     hintEl.textContent = hints[method] || '';
-    if (method === 'cash') {
-      hintEl.style.borderColor = 'rgba(245, 158, 11, 0.4)';
-      hintEl.style.color = '#fde68a';
-    } else {
-      hintEl.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-      hintEl.style.color = '#cbd5e1';
-    }
+    hintEl.style.color = method === 'cash' ? '#92400e' : '#6e6259';
   }
 
   const totals = SmoothieStore.calculateTotals(orderBag);
@@ -932,12 +926,12 @@ function notifyGuest(msg) {
   toast.style.bottom = '24px';
   toast.style.left = '50%';
   toast.style.transform = 'translateX(-50%)';
-  toast.style.background = '#141210';
+  toast.style.background = '#1c1613';
   toast.style.color = '#ffffff';
   toast.style.padding = '12px 24px';
   toast.style.borderRadius = '9999px';
-  toast.style.border = '1px solid #d4af37';
-  toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.8)';
+  toast.style.border = '1px solid rgba(255,255,255,0.12)';
+  toast.style.boxShadow = '0 12px 30px rgba(28,22,19,0.24)';
   toast.style.zIndex = '9999';
   toast.style.fontSize = '0.88rem';
   toast.style.fontWeight = '600';

@@ -6,18 +6,18 @@
   <title>Smoothie Therapy • Official QR Standee &amp; Poster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg: #09090b;
-      --card-bg: #141416;
-      --gold: #d4a24c;
-      --gold-light: #ecd09b;
-      --emerald: #10b981;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(212, 162, 76, 0.3);
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --ink: #1c1613;
+      --caramel: #b87c42;
+      --emerald: #1b6b4b;
+      --text-muted: #6e6259;
+      --border: #ebe4db;
+      --border-strong: #ddd2c5;
     }
 
     * {
@@ -28,17 +28,14 @@
 
     body {
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 16px;
-      background-image: 
-        radial-gradient(circle at 50% 20%, rgba(212, 162, 76, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+      padding: 36px 16px;
     }
 
     /* Floating Toolbar (Hidden on print) */
@@ -47,26 +44,26 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(20, 20, 22, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 99px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       z-index: 1000;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 12px 32px rgba(28, 22, 19, 0.1);
     }
 
     .toolbar-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(212, 162, 76, 0.3);
-      color: #f1f5f9;
-      font-size: 0.78rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 99px;
       display: inline-flex;
       align-items: center;
@@ -77,22 +74,19 @@
     }
 
     .toolbar-btn:hover {
-      background: rgba(212, 162, 76, 0.2);
-      border-color: var(--gold);
-      color: #fff;
+      background: #ffffff;
+      border-color: var(--ink);
       transform: translateY(-1px);
     }
 
     .toolbar-btn.btn-primary {
-      background: linear-gradient(135deg, #d4a24c 0%, #b8860b 100%);
-      color: #0b0906;
-      border-color: #ffd700;
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
     }
 
     .toolbar-btn.btn-primary:hover {
-      background: linear-gradient(135deg, #e5b35d 0%, #c9971c 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(212, 162, 76, 0.4);
+      background: #3d332d;
     }
 
     /* Main Poster Canvas */
@@ -100,89 +94,52 @@
       width: 100%;
       max-width: 520px;
       background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 28px;
+      border: 1px solid var(--border-strong);
+      border-radius: 30px;
       padding: 44px 36px 36px;
       text-align: center;
       position: relative;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(212, 162, 76, 0.1);
+      box-shadow: 0 24px 56px rgba(28, 22, 19, 0.08);
       margin-top: 50px;
-    }
-
-    @media (max-width: 540px) {
-      body {
-        padding: 70px 10px 24px;
-        overflow-x: hidden;
-      }
-      .top-toolbar {
-        top: 8px;
-        width: calc(100vw - 20px);
-        padding: 6px 8px;
-        justify-content: space-between;
-        gap: 4px;
-      }
-      .toolbar-btn {
-        padding: 6px 10px;
-        font-size: 0.7rem;
-      }
-      .poster-card {
-        padding: 28px 16px 24px;
-        border-radius: 20px;
-        margin-top: 20px;
-      }
-      .brand-title {
-        font-size: 1.5rem !important;
-      }
-      .qr-img {
-        width: 180px !important;
-        height: 180px !important;
-      }
-      .feature-grid {
-        grid-template-columns: 1fr !important;
-        gap: 6px !important;
-      }
     }
 
     .poster-card::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(212, 162, 76, 0.25);
-      border-radius: 20px;
+      inset: 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 22px;
       pointer-events: none;
     }
 
-    /* Brand Header */
     .brand-emblem {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1f1b14 0%, #100f0d 100%);
-      border: 1.5px solid var(--gold);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 25px rgba(212, 162, 76, 0.35);
+      color: var(--caramel);
     }
 
     .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      background: linear-gradient(135deg, #ffffff 0%, #ecd09b 50%, #d4a24c 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
     .brand-sub {
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-light);
-      font-weight: 600;
+      color: var(--caramel);
+      font-weight: 700;
       margin-bottom: 18px;
     }
 
@@ -190,32 +147,29 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 14px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      background: #ebf6f0;
+      border: 1px solid #c5e6d5;
       border-radius: 99px;
-      color: #6ee7b7;
+      color: var(--emerald);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 24px;
-      letter-spacing: 0.05em;
     }
 
-    /* QR Code Display Frame */
     .qr-frame-wrap {
       background: #ffffff;
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 18px;
       display: inline-block;
-      margin: 0 auto 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-      border: 3px solid var(--gold);
-      position: relative;
+      margin: 0 auto 18px;
+      box-shadow: 0 12px 30px rgba(28, 22, 19, 0.08);
+      border: 1.5px solid var(--ink);
     }
 
     .qr-img {
-      width: 240px;
-      height: 240px;
+      width: 236px;
+      height: 236px;
       display: block;
       margin: 0 auto;
     }
@@ -224,29 +178,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 0.95rem;
+      gap: 7px;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
     .qr-url-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(212, 162, 76, 0.25);
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 99px;
       padding: 6px 16px;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      font-family: monospace;
-      letter-spacing: 0.05em;
+      font-size: 0.74rem;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       margin-bottom: 22px;
       word-break: break-all;
     }
 
-    /* Feature Chips */
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -255,16 +206,17 @@
     }
 
     .feature-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 10px 6px;
     }
 
     .feature-val {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gold-light);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
       display: block;
       margin-bottom: 2px;
     }
@@ -275,82 +227,43 @@
       display: block;
     }
 
-    /* Footer Note */
     .poster-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border);
       padding-top: 16px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .poster-footer strong {
-      color: #f1f5f9;
+      color: var(--ink);
     }
 
-    /* Print Stylesheet */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 !important;
-        display: block !important;
-      }
-
+    @media (max-width: 540px) {
+      body { padding: 70px 10px 24px; }
       .top-toolbar {
-        display: none !important;
+        top: 8px;
+        width: calc(100vw - 20px);
+        padding: 6px 8px;
+        justify-content: space-between;
+        gap: 4px;
       }
+      .toolbar-btn { padding: 6px 9px; font-size: 0.7rem; }
+      .poster-card { padding: 28px 18px 24px; margin-top: 20px; }
+      .brand-title { font-size: 1.65rem; }
+      .qr-img { width: 184px; height: 184px; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
 
-      .poster-card {
-        margin: 0 auto !important;
-        box-shadow: none !important;
-        border: 2px solid #333 !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-        padding: 30px !important;
-        page-break-inside: avoid;
-      }
-
-      .poster-card::before {
-        border-color: #666 !important;
-      }
-
-      .brand-title {
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
-      }
-
-      .brand-sub, .feature-val, .qr-scan-hint {
-        color: #111111 !important;
-      }
-
-      .qr-url-pill {
-        color: #333333 !important;
-        border-color: #999 !important;
-        background: #f1f5f9 !important;
-      }
-
-      .feature-item {
-        background: #f8fafc !important;
-        border-color: #cbd5e1 !important;
-      }
-
-      .feature-lbl, .poster-footer {
-        color: #475569 !important;
-      }
-
-      .qr-frame-wrap {
-        border-color: #111111 !important;
-        box-shadow: none !important;
-      }
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; display: block !important; }
+      .top-toolbar { display: none !important; }
+      .poster-card { margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Floating Controls -->
   <div class="top-toolbar">
     <a href="./index.html" class="toolbar-btn">
       <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
@@ -358,15 +271,15 @@
     </a>
     <button class="toolbar-btn btn-primary" onclick="window.print()">
       <i data-lucide="printer" style="width: 14px; height: 14px;"></i>
-      <span>Cetak / Simpan PDF</span>
+      <span>Cetak / PDF</span>
     </button>
     <a href="./assets/smoothie-therapy-qr.png" download="SmoothieTherapy-QR.png" class="toolbar-btn">
       <i data-lucide="download" style="width: 14px; height: 14px;"></i>
-      <span>Download PNG</span>
+      <span>PNG</span>
     </a>
     <a href="./assets/smoothie-therapy-qr.svg" download="SmoothieTherapy-QR.svg" class="toolbar-btn">
       <i data-lucide="file-code" style="width: 14px; height: 14px;"></i>
-      <span>SVG Vector</span>
+      <span>SVG</span>
     </a>
     <button class="toolbar-btn" onclick="copyWebUrl()">
       <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
@@ -374,13 +287,12 @@
     </button>
   </div>
 
-  <!-- Poster Standee Card -->
   <div class="poster-card">
     <div class="brand-emblem">
-      <i data-lucide="sparkles" style="width: 30px; height: 30px; color: var(--gold);"></i>
+      <i data-lucide="sparkles" style="width: 26px; height: 26px;"></i>
     </div>
 
-    <h1 class="brand-title">SMOOTHIE THERAPY</h1>
+    <h1 class="brand-title">Smoothie Therapy</h1>
     <p class="brand-sub">Artisanal Bowls • Fresh Drinks • Toasted Wraps</p>
 
     <div class="tag-badge">
@@ -388,7 +300,6 @@
       <span>Healthy Living Made Enjoyable &amp; Accessible</span>
     </div>
 
-    <!-- QR Code Centerpiece -->
     <div>
       <div class="qr-frame-wrap">
         <img src="./assets/smoothie-therapy-qr.svg" alt="Smoothie Therapy QR Code" class="qr-img" id="qrMainImg">
@@ -396,7 +307,7 @@
     </div>
 
     <div class="qr-scan-hint">
-      <i data-lucide="camera" style="width: 18px; height: 18px; color: var(--gold);"></i>
+      <i data-lucide="camera" style="width: 17px; height: 17px; color: var(--caramel);"></i>
       <span>Pindai dengan Kamera Ponsel Anda</span>
     </div>
 
@@ -404,7 +315,6 @@
       https://whatdoyouwantk.github.io/smoothie-therapy/
     </div>
 
-    <!-- 3 Core Highlights -->
     <div class="feature-grid">
       <div class="feature-item">
         <span class="feature-val">Rp 15k–25k</span>
@@ -420,7 +330,6 @@
       </div>
     </div>
 
-    <!-- Footer Instructions -->
     <div class="poster-footer">
       <p>Arahkan kamera smartphone Anda ke QR Code untuk membuka menu resmi, meracik di Interactive Studio, dan melakukan pemesanan via <strong>WhatsApp Panitia</strong>.</p>
     </div>
@@ -438,7 +347,7 @@
           btn.innerText = 'Tersalin!';
           setTimeout(() => { btn.innerText = original; }, 2000);
         }
-      }).catch(err => {
+      }).catch(() => {
         alert('Tautan: ' + url);
       });
     }

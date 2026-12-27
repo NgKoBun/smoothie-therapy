@@ -400,10 +400,10 @@
     const cy = 128;
 
     const grad = ctx.createRadialGradient(cx, cy, 18, cx, cy, 122);
-    grad.addColorStop(0.0, 'rgba(0, 0, 0, 0.72)');
-    grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.42)');
-    grad.addColorStop(0.75, 'rgba(245, 158, 11, 0.14)'); // subtle golden glass caustic glow
-    grad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+    grad.addColorStop(0.0, 'rgba(28, 22, 19, 0.24)');
+    grad.addColorStop(0.55, 'rgba(28, 22, 19, 0.12)');
+    grad.addColorStop(0.78, 'rgba(217, 119, 6, 0.12)'); // subtle golden glass caustic glow
+    grad.addColorStop(1.0, 'rgba(28, 22, 19, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 256, 256);
 
@@ -705,7 +705,7 @@
   function buildStudioEnvironment(renderer) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x16120e);
+    envScene.background = new THREE.Color(0xf6efe6);
 
     // Overhead warm studio softbox
     const topPanel = new THREE.Mesh(

@@ -6,10 +6,10 @@
   <title>Smoothie Therapy — Chicken Salad Wrap Atelier</title>
   <meta name="description" content="Artisanal Chicken Salad Wraps dengan boneless chicken panggang, selada romaine segar, dan saus Thousand Island atau Roasted Sesame. Praktis, bergizi, dan lezat.">
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -28,7 +28,7 @@
     <div class="container nav-inner">
       <div class="brand-logo-wrap">
         <div class="brand-mark">
-          <i data-lucide="leaf" style="width: 18px; height: 18px; color: #4ade80;"></i>
+          <i data-lucide="leaf" style="width: 18px; height: 18px; color: var(--emerald);"></i>
         </div>
         <div>
           <a href="../index.html" class="brand-text-name">SMOOTHIE THERAPY</a>
@@ -251,7 +251,7 @@
         </div>
 
         <div class="philosophy-card">
-          <div class="philosophy-icon-wrap" style="color: var(--gold); background: rgba(212,175,55,0.1); border-color: var(--border);">
+          <div class="philosophy-icon-wrap" style="color: var(--gold); background: var(--gold-light); border-color: #e7d4be;">
             <i data-lucide="check-circle" style="width: 24px; height: 24px;"></i>
           </div>
           <h3>2. Quality & Nutrition</h3>
@@ -259,7 +259,7 @@
         </div>
 
         <div class="philosophy-card">
-          <div class="philosophy-icon-wrap" style="color: #f97316; background: rgba(249,115,22,0.1); border-color: rgba(249,115,22,0.25);">
+          <div class="philosophy-icon-wrap" style="color: var(--ruby); background: var(--ruby-soft); border-color: #f7cdd6;">
             <i data-lucide="sparkles" style="width: 24px; height: 24px;"></i>
           </div>
           <h3>3. Aesthetic & Innovation</h3>
@@ -277,7 +277,7 @@
     <div class="drawer-header">
       <div>
         <h3>Keranjang Pre-Order</h3>
-        <span style="font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;">Smoothie Therapy</span>
+        <span style="font-size: 0.68rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;">Smoothie Therapy</span>
       </div>
       <button class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Tutup keranjang">✕</button>
     </div>
@@ -292,7 +292,7 @@
       </div>
       <div class="drawer-total-row">
         <span>Total Bayar</span>
-        <span id="drawerGrandTotal" style="color: var(--gold);">Rp 0</span>
+        <span id="drawerGrandTotal" style="color: var(--ink);">Rp 0</span>
       </div>
       <button class="btn-gold btn-checkout-folio" onclick="openCheckoutModal()">
         <i data-lucide="send" style="width: 15px; height: 15px;"></i>
@@ -397,30 +397,30 @@
         <i data-lucide="check-circle" style="width: 12px; height: 12px;" aria-hidden="true"></i>
         <span>Pre-Order Terkirim!</span>
       </div>
-      <h3 id="trackerModalTitle" style="font-family: var(--font-serif); font-size: 1.6rem; color: #ffffff; margin-bottom: 4px;">Tiket Pesanan Chicken Wrap</h3>
+      <h3 id="trackerModalTitle" style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--ink); margin-bottom: 4px;">Tiket Pesanan Chicken Wrap</h3>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">WhatsApp telah dibuka untuk konfirmasi langsung ke panitia P8.</p>
 
       <!-- Scannable Ticket Summary -->
-      <div style="background: rgba(255,255,255,0.02); border: 1.5px dashed var(--gold); border-radius: 12px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 18px;">
+      <div style="background: var(--bg-secondary); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.82rem; margin-bottom: 18px;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Kode Pesanan:</span>
-          <strong style="color: var(--gold);" id="trackerOrderCode">#WRAP-P8-1001</strong>
+          <strong style="color: var(--emerald);" id="trackerOrderCode">#WRAP-P8-1001</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Nama Pemesan:</span>
-          <strong style="color: #ffffff;" id="trackerStudentText">-</strong>
+          <strong style="color: var(--ink);" id="trackerStudentText">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Alamat Pengiriman:</span>
-          <strong style="color: #4ade80;" id="trackerAddressText">-</strong>
+          <strong style="color: var(--ink);" id="trackerAddressText">-</strong>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
           <span style="color: var(--text-muted);">Batch Pengambilan:</span>
-          <strong style="color: #fde68a;" id="trackerBatchText">-</strong>
+          <strong style="color: var(--emerald);" id="trackerBatchText">-</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
           <span style="color: var(--text-muted);">Total Bayar:</span>
-          <strong style="color: var(--gold); font-size: 1rem;" id="trackerTotalText">Rp 0</strong>
+          <strong style="color: var(--ink); font-size: 1rem;" id="trackerTotalText">Rp 0</strong>
         </div>
       </div>
 
@@ -437,14 +437,14 @@
        ======================================================== -->
   <div class="concierge-floating-pill" role="button" tabindex="0" aria-label="Buka Tanya Panitia P8" onclick="toggleConcierge()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConcierge();}" title="Tanya Panitia P8">
     <div class="concierge-live-dot" aria-hidden="true"></div>
-    <span style="font-size: 0.82rem; font-weight: 700; color: #ffffff;">Tanya Panitia P8</span>
+    <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink);">Tanya Panitia P8</span>
   </div>
 
   <div class="concierge-window" id="conciergeWindow">
     <div class="concierge-header">
       <div>
-        <h4 style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Smoothie Therapy Concierge</h4>
-        <span style="font-size: 0.68rem; color: #4ade80;">● Tim Panitia P8 Siaga</span>
+        <h4 style="font-size: 0.94rem; font-weight: 700; color: var(--ink);">Smoothie Therapy Concierge</h4>
+        <span style="font-size: 0.68rem; color: var(--emerald); font-weight: 600;">● Tim Panitia P8 Siaga</span>
       </div>
       <button onclick="toggleConcierge()" aria-label="Tutup chat" style="color: var(--text-muted); font-size: 1rem;">✕</button>
     </div>
@@ -469,7 +469,7 @@
     <!-- Input Row -->
     <div class="concierge-input-row">
       <input type="text" class="concierge-chat-input" id="conciergeChatInput" aria-label="Tulis pesan pertanyaan" placeholder="Tanya tentang porsi, harga, pengiriman..." onkeydown="handleConciergeKey(event)">
-      <button onclick="sendConciergeMessage()" style="color: var(--gold); font-size: 0.82rem; font-weight: 700;">Kirim</button>
+      <button onclick="sendConciergeMessage()" style="color: var(--emerald); font-size: 0.82rem; font-weight: 700;">Kirim</button>
     </div>
   </div>
 
@@ -480,10 +480,10 @@
     <div class="container" style="text-align: center; padding: 40px 0;">
       <p>&copy; 2026 <strong>SMOOTHIE THERAPY</strong> — Artisanal Healthy Salad Wraps.</p>
       
-      <div style="margin-top: 14px; display: flex; justify-content: center; gap: 20px; font-size: 0.82rem;">
-        <a href="../index.html" style="color: var(--gold);">← Beranda Utama Smoothie Therapy</a>
+      <div style="margin-top: 14px; display: flex; justify-content: center; gap: 20px; font-size: 0.82rem; font-weight: 600;">
+        <a href="../index.html" style="color: var(--ink);">← Beranda Utama Smoothie Therapy</a>
         <span>•</span>
-        <a href="../smoothie-bowls/index.html" style="color: #fb7185;">Smoothie Bowls & Malibu Mango Atelier →</a>
+        <a href="../smoothie-bowls/index.html" style="color: var(--ruby);">Smoothie Bowls &amp; Malibu Mango Atelier →</a>
       </div>
     </div>
   </footer>
