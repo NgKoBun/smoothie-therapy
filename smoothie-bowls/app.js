@@ -468,10 +468,16 @@ function renderStage() {
   const chipEl = document.getElementById('visualizerChip');
 
   if (isMalibuBottle) {
+    if (window.Strawberry3DStudio && window.Strawberry3DStudio.mounted) {
+      window.Strawberry3DStudio.unmount();
+    }
+    stage.classList.remove('strawberry-3d-active');
+
     if (statusEl) statusEl.textContent = 'Interactive 3D Preview';
     if (titleEl) titleEl.textContent = 'Malibu Mango';
     if (chipEl) {
       chipEl.textContent = '360° 3D';
+      chipEl.classList.remove('strawberry-3d-chip');
       chipEl.classList.add('mango-3d-chip');
     }
 
@@ -489,11 +495,29 @@ function renderStage() {
       window.Malibu3DStudio.unmount();
     }
     stage.classList.remove('malibu-3d-active');
-    if (statusEl) statusEl.textContent = 'Live Texture Preview';
+
+    if (statusEl) statusEl.textContent = 'Interactive 3D Preview';
     if (titleEl) titleEl.textContent = 'Strawberry Bowl';
     if (chipEl) {
-      chipEl.textContent = 'Preview';
+      chipEl.textContent = '360° 3D';
       chipEl.classList.remove('mango-3d-chip');
+      chipEl.classList.add('strawberry-3d-chip');
+    }
+
+    if (window.Strawberry3DStudio && window.Strawberry3DStudio.isAvailable()) {
+      stage.classList.add('strawberry-3d-active');
+      const ok = window.Strawberry3DStudio.mount(stage, {
+        booster: currentBowl.booster,
+        toppings: currentBowl.toppings
+      });
+      if (ok) return;
+      stage.classList.remove('strawberry-3d-active');
+    }
+
+    if (statusEl) statusEl.textContent = 'Live Texture Preview';
+    if (chipEl) {
+      chipEl.textContent = 'Preview';
+      chipEl.classList.remove('strawberry-3d-chip');
     }
   }
 
